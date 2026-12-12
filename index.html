@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fizică – clasa a VI-a</title>
+<style>
+  :root{
+    --ink:#1f2a5a; --paper:#fbfaf6; --line:#d9e2f2; --red:#c8322a; --blue:#2358b8; --green:#23804a;
+    --yellow:#fff3a8; --muted:#5a6280; --card:#ffffff; --ok:#e3f5e9; --bad:#fde6e4; --soft:#f4f7fd; --warnbg:#fff6e5;
+    --veil:rgba(251,250,246,.55); --navh:60px;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{--ink:#e9edff; --paper:#14182b; --line:#2c3558; --red:#ff8d84; --blue:#8db4ff; --green:#79d89c; --yellow:#5b5217;
+      --muted:#a9b2d6; --card:#1d2342; --ok:#17402a; --bad:#4a2220; --soft:#232b52; --warnbg:#3a3015; --veil:rgba(20,24,43,.6)}
+    header{background:#0d1022!important}
+    nav{background:#1d2342!important}
+    select,.opt,input.txt,.btn.sec,.btn.ghost{background:#232b52!important;color:var(--ink)!important;border-color:#3a4570!important}
+    th{background:#232b52!important}
+    #bgCap{background:rgba(29,35,66,.9)!important;color:#e9edff!important}
+  }
+  *{box-sizing:border-box}
+  html{background:#cfe8f7}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:transparent;line-height:1.55}
+  @media(prefers-color-scheme:dark){html{background:#1a2140}}
+  header{background:var(--ink);color:#fff;padding:14px 18px;position:relative}
+  header h1{margin:0;font-size:1.3rem}
+  header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
+  header .rc-chip{position:absolute;top:12px;right:14px}
+  header h1,header p{padding-right:84px}
+  nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;position:fixed;left:0;right:0;bottom:0;z-index:30;
+    border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+  nav button{border:0;background:none;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;padding:9px 2px 8px;min-height:58px;font-size:.7rem;font-weight:600;position:relative;min-width:0}
+  nav button .ic{font-size:1.35rem;line-height:1}
+  nav button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  nav button.active{color:var(--ink)}
+  nav button.active::before{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;border-radius:0 0 4px 4px;background:var(--ink)}
+  main{max-width:960px;margin:0 auto;padding:16px;padding-bottom:calc(var(--navh) + var(--caph,0px) + 20px);position:relative}
+  @media(min-width:700px){nav button{font-size:.8rem}nav button .ic{font-size:1.2rem}}
+
+  /* ===== fundal: descoperiri din fizică, cu schimbare treptată ===== */
+  #bgScene{position:fixed;inset:0;z-index:-2;overflow:hidden}
+  #bgScene svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity var(--bgfade,2s) ease-in-out}
+  #bgScene svg.on{opacity:1}
+  #bgVeil{position:fixed;inset:0;z-index:-1;background:var(--veil);pointer-events:none}
+  #bgCap{position:fixed;left:0;right:0;bottom:var(--navh);z-index:29;font:600 .74rem system-ui,sans-serif;color:#1f2a5a;
+    background:rgba(255,255,255,.96);padding:6px 64px 6px 14px;border-top:1px solid var(--line);transition:opacity 1s ease-in-out;pointer-events:none;line-height:1.35;min-height:2.6em}
+  @media(min-width:700px){#bgCap{font-size:.82rem;text-align:center}}
+  .rm #bgScene svg,.rm #bgCap{transition:none!important}
+  .rm #bgScene svg *{animation:none!important}
+  /* mișcări blânde în desenele de fundal */
+  #bgScene svg .sw{transform-box:fill-box;transform-origin:50% 0;animation:sw 3s ease-in-out infinite alternate}
+  #bgScene svg .fl{animation:fl 3.2s ease-in-out infinite alternate}
+  #bgScene svg .fa{animation:fa 3.4s ease-in infinite}
+  #bgScene svg .bk{animation:bk 2.2s ease-in-out infinite alternate}
+  #bgScene svg .nd{transform-box:fill-box;transform-origin:50% 100%;animation:nd 2.6s ease-in-out infinite alternate}
+  #bgScene svg .rt{transform-box:fill-box;transform-origin:50% 50%;animation:rt 3s linear infinite}
+  @keyframes rt{to{transform:rotate(360deg)}}
+  @keyframes sw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+  @keyframes fl{from{transform:translateY(0)}to{transform:translateY(-22px)}}
+  @keyframes fa{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}85%{transform:translateY(120px);opacity:1}100%{transform:translateY(120px);opacity:0}}
+  @keyframes bk{from{opacity:.55}to{opacity:1}}
+  @keyframes nd{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+
+  section{display:none} section.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .cap{background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;margin:18px 0 12px;font-size:1.1rem;font-weight:700}
+  .cap small{display:block;font-weight:500;opacity:.85;font-size:.82rem}
+  .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .jump a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.82rem;color:var(--ink);text-decoration:none}
+  h2{margin:.2em 0 .5em;font-size:1.25rem}
+  h3{margin:.8em 0 .3em;font-size:1.05rem;color:var(--green)}
+  .data{font-size:.78rem;color:var(--muted);font-weight:600}
+  .hl{background:var(--yellow);padding:0 3px;border-radius:3px}
+  .red{color:var(--red);font-weight:700} .blue{color:var(--blue);font-weight:700} .green{color:var(--green);font-weight:700}
+  .ex{background:var(--soft);border-left:4px solid var(--blue);padding:6px 10px;margin:6px 0;border-radius:4px}
+  .warn{background:var(--warnbg);border-left:4px solid #f0a500;padding:6px 10px;margin:6px 0;border-radius:4px}
+  .f{display:block;text-align:center;font-size:1.1rem;font-weight:700;margin:8px 0;padding:6px;background:var(--soft);border-radius:8px}
+  table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.92rem}
+  .tw{overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+  th{background:#eef2fb}
+  ul,ol{padding-left:22px;margin:.3em 0}
+  figure.pag{margin:10px 0;text-align:center}
+  figure.pag img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+  figure.pag figcaption{font-size:.78rem;color:var(--muted)}
+  .pags{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .btn{border:none;background:var(--blue);color:#fff;padding:9px 14px;border-radius:8px;font-size:.95rem;cursor:pointer;margin:4px 4px 4px 0}
+  @media(prefers-color-scheme:dark){.btn{color:#0d1022}}
+  .btn.sec{background:#e7ecf8;color:var(--ink)}
+  .btn.green{background:var(--green);color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .row label{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:600;flex:1 1 220px;min-width:0}
+  select{font:inherit;font-weight:500;padding:10px 34px 10px 12px;border-radius:10px;border:1px solid #c5cfe8;background:#fff;color:var(--ink);
+    width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%232a3a66' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center}
+  .q{font-size:1.1rem;margin:6px 0 10px}
+  #pBox .opt,#tBox .opt,#gBox .opt{display:block;width:100%;margin:8px 0}
+  .opt{text-align:left;border:1px solid #c5cfe8;background:#fff;padding:10px 12px;border-radius:10px;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){background:var(--soft)}
+  .opt.ok{background:var(--ok)!important;border-color:var(--green)!important}
+  .opt.bad{background:var(--bad)!important;border-color:var(--red)!important}
+  .opt.sel{border-color:var(--blue);background:#e9f0fd}
+  input.txt{font:inherit;padding:9px 11px;border:1px solid #c5cfe8;border-radius:10px;min-width:0;flex:1 1 160px;background:#fff;color:var(--ink)}
+  .pairrow{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap}.pairrow b{flex:1 1 180px}.pairrow select{flex:1 1 160px;width:auto}
+  .fb{margin-top:10px;padding:8px 10px;border-radius:8px}
+  .fb.ok{background:var(--ok)} .fb.bad{background:var(--bad)}
+  .fb small{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
+  .muted{font-size:.85rem;color:var(--muted)}
+  .prog{height:8px;background:#e7ecf8;border-radius:99px;overflow:hidden;margin:8px 0}
+  .prog i{display:block;height:100%;background:var(--green)}
+  .btn.ghost{background:#e7ecf8;color:var(--ink)}
+  .score{font-weight:700;font-size:1.05rem}
+  .big{font-size:2rem;font-weight:800}
+  .small{font-size:.85rem;color:var(--muted)}
+  b{font-weight:700}
+  .q b{background:var(--yellow);padding:0 3px;border-radius:3px}
+  svg.gr{width:100%;max-width:640px;height:auto;display:block;margin:8px auto;background:#fffdf5;border:1px solid var(--line);border-radius:10px}
+  @media(prefers-color-scheme:dark){svg.gr{background:#f7f4e8}}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.85rem}
+  @media print{
+    #bgScene,#bgVeil,#bgCap,nav,.rc-chip,.rb,.jump{display:none!important}
+    html,body{background:#fff!important;color:#000!important}
+    header{background:#fff!important;color:#000!important;border-bottom:2px solid #000}
+    section{display:block!important}
+    #exersez,#test,#grafice{display:none!important}
+    .card{box-shadow:none;break-inside:avoid;border-color:#999;background:#fff!important}
+    .cap{background:#fff!important;color:#000!important;border:2px solid #000}
+    figure.pag img{max-height:520px;width:auto}
+  }
+</style>
+</head>
+<body>
+<div id="bgScene" aria-hidden="true"></div>
+<div id="bgVeil" aria-hidden="true"></div>
+<div id="bgCap" aria-live="off"></div>
+<header>
+  <h1>⚛️ Fizică – clasa a VI-a</h1>
+  <p>Fenomene fizice · mărimi și măsurare · lungime, arie, volum, timp · mișcare și viteză</p>
+</header>
+<nav id="nav">
+  <button data-tab="teorie" class="active"><span class="ic">📖</span><span>Teorie</span></button>
+  <button data-tab="grafice"><span class="ic">📈</span><span>Grafice</span></button>
+  <button data-tab="exersez"><span class="ic">✏️</span><span>Exersează</span></button>
+  <button data-tab="test"><span class="ic">📝</span><span>Test</span></button>
+</nav>
+<main>
+
+<!-- ============ TEORIE ============ -->
+<section id="teorie" class="active">
+  <div class="jump" aria-label="Sări la lecție">
+    <a href="#l1">1 Fizica</a><a href="#l2">2 Corpuri</a><a href="#l3">3 Mărimi</a><a href="#l4">4 Lungimea</a><a href="#l5">5 Erori</a><a href="#l6">6 Aria</a><a href="#l7">7 Volumul</a><a href="#l8">8 Timpul</a>
+    <a href="#l9">9 Mobil</a><a href="#l10">10 Traiectorie</a><a href="#l11">11 Viteza</a><a href="#l12">12 Transformări</a><a href="#l13">13 MRU</a><a href="#l14">14 Grafice</a>
+  </div>
+
+  <div class="cap">Capitolul I – Introducere în lumea fizicii<small>din caietul de fizică, martie – decembrie 2026</small></div>
+
+  <div class="card" id="l1">
+    <div class="data">10.03.2026</div>
+    <h2>1. Ce este fizica?</h2>
+    <p><span class="hl">Fizica</span> este o <b>știință a naturii</b>, care studiază <b>fenomene ale naturii</b>.</p>
+    <div class="ex">Exemple de fenomene: cutremur, ploaie, fulger, tunet, uragan etc.</div>
+    <h3>Discipline înrudite cu fizica</h3>
+    <div class="tags"><span>matematica</span><span>geografia</span><span>biologia</span><span>astronomia</span><span>chimia</span></div>
+    <h3>Fizicienii și fenomenele fizice</h3>
+    <p><b>Fizicienii</b> cercetează cu ajutorul instrumentelor fenomenele fizice. Ele sunt de patru feluri:</p>
+    <ul><li>fenomene <b>mecanice</b></li><li>fenomene <b>termice</b></li><li>fenomene <b>electrice și magnetice</b></li><li>fenomene <b>optice</b></li></ul>
+    <h3>Experimentul</h3>
+    <p><span class="hl">Experimentul</span> reprezintă o reproducere, cu ajutorul unor aparate speciale, a fenomenului fizic în timpul lecției, în condițiile cele mai favorabile pentru studierea lui.</p>
+    <figure class="pag"><img src="img/p01-ce-este-fizica.webp" loading="lazy" width="835" height="1177" alt="Pagina din caiet: Cap. I, Ce este fizica, proprietăți fizice"><figcaption>Pagina din caiet · 10 și 15 martie 2026</figcaption></figure>
+  </div>
+
+  <div class="card" id="l2">
+    <div class="data">15.03.2026 și 17.03.2026</div>
+    <h2>2. Corpuri și proprietăți fizice</h2>
+    <p>Obiectele din jurul nostru se numesc, în fizică, <span class="hl">corpuri</span>.</p>
+    <h3>Stările de agregare</h3>
+    <p>Corpurile se pot găsi în stări de agregare diferite:</p>
+    <div class="tags"><span>solid</span><span>lichid</span><span>gaz</span></div>
+    <h3>Simțurile</h3>
+    <p>Omul percepe corpurile din natură cu ajutorul simțurilor sale, datorită proprietăților pe care le au acestea: <b>văz, miros, pipăit, gust, auz</b>.</p>
+    <h3>Proprietăți fizice</h3>
+    <p>Proprietățile corpurilor, ca <i>formă, culoare, stare de agregare, miros, întindere spațială, stare de încălzire</i>, se numesc <span class="hl">proprietăți fizice</span>.</p>
+    <h3>Stări fizice ale corpurilor</h3>
+    <ul>
+      <li>starea <b>mecanică</b> (corpuri aflate în mișcare)</li>
+      <li>starea de <b>încălzire</b> (corpuri calde și corpuri reci)</li>
+      <li>starea de <b>electrizare</b> (corpuri care se electrizează)</li>
+      <li>starea de <b>magnetizare</b> (corpuri care se magnetizează)</li>
+      <li>starea <b>optică</b> (corpuri luminate)</li>
+    </ul>
+    <figure class="pag"><img src="img/p02-proprietati-fizice.webp" loading="lazy" width="722" height="1181" alt="Pagina din caiet: proprietățile corpurilor, stări fizice, mărimi fizice"><figcaption>Pagina din caiet · 15 și 17 martie 2026</figcaption></figure>
+  </div>
+
+  <div class="card" id="l3">
+    <div class="data">17.03.2026 și 22.03.2026</div>
+    <h2>3. Mărimi fizice. Unități de măsură</h2>
+    <h3>Clasificare și ordonare</h3>
+    <p>Pentru a înțelege o mărime fizică, trebuie să clarificăm noțiunile de <span class="hl">clasificare și ordonare</span>.</p>
+    <ul>
+      <li><b>A clasifica</b> corpurile unei mulțimi înseamnă a le împărți în grupe (clase), după un anumit <i>criteriu de clasificare</i> (o proprietate comună).</li>
+      <li><b>A ordona</b> corpurile unei mulțimi înseamnă a le aranja în ordine crescătoare sau descrescătoare, pe baza unui <i>criteriu de ordonare</i> (o proprietate comună).</li>
+    </ul>
+    <h3>Categorii de proprietăți fizice</h3>
+    <ul>
+      <li>proprietăți care <b>pot</b> fi criterii de ordonare: lungimea, aria, volumul, temperatura, greutatea;</li>
+      <li>proprietăți care <b>nu pot</b> fi criterii de ordonare: gustul, mirosul, starea de agregare.</li>
+    </ul>
+    <p class="f">Mărimea fizică este asociată unei proprietăți măsurabile.</p>
+    <p>Fiecărei mărimi fizice i se atribuie o <span class="hl">unitate de măsură</span>.</p>
+    <h3>Mărimile fizice fundamentale în Sistemul Internațional (S.I.)</h3>
+    <div class="tw"><table>
+      <tr><th>Mărimea</th><th>Simbol</th><th>Unitatea în S.I.</th></tr>
+      <tr><td>1. Lungimea</td><td>l</td><td>m (metru)</td></tr>
+      <tr><td>2. Masa</td><td>m</td><td>kg (kilogram)</td></tr>
+      <tr><td>3. Timpul</td><td>t</td><td>s (secunda)</td></tr>
+      <tr><td>4. Temperatura</td><td>T</td><td>K (Kelvin)</td></tr>
+      <tr><td>5. Intensitatea curentului electric</td><td>I</td><td>A (Amper)</td></tr>
+      <tr><td>6. Intensitatea luminoasă</td><td>i<sub>L</sub></td><td>cd (candela)</td></tr>
+      <tr><td>7. Cantitatea de substanță</td><td>ν (niu)</td><td>mol</td></tr>
+    </table></div>
+    <p class="small">Plan de lucru: măsurarea lungimii · erori · măsurarea ariilor · măsurarea volumului · măsurarea timpului.</p>
+  </div>
+
+  <div class="card" id="l4">
+    <div class="data">22.03.2026 și 24.03.2026</div>
+    <h2>4. Măsurarea lungimii</h2>
+    <ul>
+      <li><b>măsurare directă:</b> cu instrumente de măsură (metrul, rigla, șublerul, micrometrul);</li>
+      <li><b>etalon:</b> obiect ales pentru măsurarea unei lungimi.</li>
+    </ul>
+    <div class="ex">Exemple: l<sub>bancă</sub> = 5 · l<sub>pix</sub> (pixul este unitatea de măsură, 5 este valoarea numerică); l<sub>caiet</sub> = 6 · l<sub>radieră</sub>.</div>
+    <p>Unitatea de măsură pentru lungime în Sistemul Internațional este <span class="hl">metrul</span>: [l]<sub>S.I.</sub> = m.</p>
+    <h3>Multipli și submultipli ai metrului</h3>
+    <p class="f">km · hm · dam · <u>m</u> · dm · cm · mm</p>
+    <p>De la un multiplu spre metru se înmulțește cu 10 la fiecare pas, iar de la metru spre submultipli se împarte la 10 la fiecare pas… și invers: spre <b>unități mai mici</b> numărul crește (<b>· 10</b>), spre <b>unități mai mari</b> numărul scade (<b>: 10</b>).</p>
+    <div class="ex">156 m = 0,156 km = 15,6 dam = 15600 cm = 156000 mm<br>1,02 km = 1020 m &nbsp;·&nbsp; 8,3 hm = 830 m &nbsp;·&nbsp; 12 dm = 1,2 m</div>
+    <div class="pags">
+      <figure class="pag"><img src="img/p03-masurarea-lungimii.webp" loading="lazy" width="827" height="1181" alt="Pagina din caiet: măsurarea mărimilor fizice, lungimea, mărimi fundamentale, multipli ai metrului"><figcaption>22 martie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p04-erori-1.webp" loading="lazy" width="733" height="1155" alt="Pagina din caiet: exerciții cu lungimi și valoarea medie"><figcaption>24 martie 2026</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" id="l5">
+    <div class="data">24.03.2026</div>
+    <h2>5. Erori de măsurare</h2>
+    <h3>Determinarea unei lungimi prin măsurări repetate</h3>
+    <div class="ex">Patru elevi măsoară lungimea unui penar și obțin: l₁ = 23,2 cm; l₂ = 23,5 cm; l₃ = 23,3 cm; l₄ = 23,2 cm. Care a măsurat corect?</div>
+    <p><b>I. Valoarea medie</b> (media aritmetică) a măsurătorilor:</p>
+    <p class="f">l̄ = (l₁ + l₂ + l₃ + l₄) : 4 = (23,2 + 23,5 + 23,3 + 23,2) : 4 = 93,2 : 4 = 23,3 cm</p>
+    <p><b>II. Aflăm erorile.</b> Simbolul <b>Δ</b> (delta) reprezintă o <b>diferență</b>.</p>
+    <p class="f">Δl = l̄ − l</p>
+    <div class="ex">Δl₁ = 23,3 − 23,2 = 0,1 &nbsp;·&nbsp; Δl₂ = 23,3 − 23,5 = −0,2 &nbsp;·&nbsp; Δl₃ = 23,3 − 23,3 = 0 (corect) &nbsp;·&nbsp; Δl₄ = 23,3 − 23,2 = 0,1</div>
+    <div class="ex"><b>Problemă:</b> trei elevi măsoară lungimea unei clase: 10,2 m; 10,3 m; 10,1 m.<br>l̄ = 30,6 : 3 = 10,2 m; Δl₁ = 0; Δl₂ = 10,2 − 10,3 = −0,1; Δl₃ = 10,2 − 10,1 = 0,1.</div>
+    <figure class="pag"><img src="img/p05-erori-2.webp" loading="lazy" width="791" height="1155" alt="Pagina din caiet: aflăm erorile, exerciții și probleme"><figcaption>Pagina din caiet · martie 2026</figcaption></figure>
+  </div>
+
+  <div class="card" id="l6">
+    <div class="data">01.10 – 13.10.2026</div>
+    <h2>6. Aria</h2>
+    <p><span class="hl">Aria</span> este mărimea fizică ce exprimă mărimea unei suprafețe. Unitatea de măsură în S.I. este <b>m²</b>: [A]<sub>S.I.</sub> = m².</p>
+    <h3>Figuri geometrice regulate</h3>
+    <div class="tw"><table>
+      <tr><th>Figura</th><th>Aria</th></tr>
+      <tr><td>Pătrat</td><td>A = l · l = l²</td></tr>
+      <tr><td>Dreptunghi</td><td>A = L · l</td></tr>
+      <tr><td>Triunghi</td><td>A = (B · h) : 2 &nbsp;(B – baza, h – înălțimea)</td></tr>
+      <tr><td>Trapez</td><td>A = ((B + b) · h) : 2 &nbsp;(B – baza mare, b – baza mică, h – înălțimea)</td></tr>
+    </table></div>
+    <h3>Multipli și submultipli ai m²</h3>
+    <p class="f">km² · hm² · dam² · <u>m²</u> · dm² · cm² · mm²</p>
+    <p>La arii, de la o unitate la următoarea se <b>înmulțește sau se împarte cu 100</b>. &nbsp; <span class="hl">1 ar = 100 m²</span> &nbsp; <span class="hl">1 ha = 10 000 m²</span></p>
+    <div class="ex">224 m² = 0,000224 km² = 0,0224 hm² = 22 400 dm² = 224 000 000 mm²</div>
+    <h3>Aria unei suprafețe neregulate</h3>
+    <p>Se desenează conturul pe hârtie milimetrică, se numără pătrățelele <b>întregi</b> și <b>jumătățile</b>:</p>
+    <p class="f">A = A<sub>pătrățel</sub> · (N<sub>întregi</sub> + N<sub>jumătăți</sub> : 2)</p>
+    <div class="ex">Inima: 53 de pătrățele întregi și 14 jumătăți; A<sub>pătrățel</sub> = 0,5 · 0,5 = 0,25 cm².<br>A = 0,25 · (53 + 14 : 2) = 0,25 · 60 = <b>15 cm²</b>.</div>
+    <div class="ex">Frunza: 126 întregi și 25 jumătăți. A = 0,25 · (126 + 12,5) = 0,25 · 138,5 = <b>34,625 cm²</b>.</div>
+    <h3>Probleme rezolvate în caiet</h3>
+    <div class="ex"><b>Zidul:</b> 10 m × 5 m = 50 m²; la 1 m² sunt necesari 3 l de vopsea ⇒ 3 · 50 = <b>150 l</b>.</div>
+    <div class="ex"><b>Bucătăria:</b> 4 m × 3 m = 12 m² = 120 000 cm²; o placă de gresie are 15 cm · 20 cm = 300 cm² ⇒ 120 000 : 300 = <b>400 de plăci</b>.</div>
+    <div class="ex"><b>Bazinul de înot:</b> L = 12 m, l = 8 m, h = 1,8 m. Baza: 12 · 8 = 96 m². Plăci pătrate cu latura 40 cm = 0,4 m (aria 0,16 m²): 96 : 0,16 = <b>600 de plăci</b>. Pereții: 2 · (8 · 1,8 + 12 · 1,8) = 2 · 36 = <b>72 m²</b>.</div>
+    <div class="ex"><b>Curtea în formă de U</b> (dimensiuni în metri): perimetrul 6 + 4 + 18 + 8 + 7 + 7 + 17 + 17 = <b>84 m</b>; aria se poate afla în trei feluri (împărțind figura în trei dreptunghiuri, sau scăzând din dreptunghiul mare partea lipsă) și iese mereu <b>250 m²</b>.</div>
+    <div class="pags">
+      <figure class="pag"><img src="img/p06-arii-1.webp" loading="lazy" width="754" height="1189" alt="Pagina din caiet: determinarea ariilor, formule"><figcaption>1 octombrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p07-arii-2.webp" loading="lazy" width="814" height="1189" alt="Pagina din caiet: multipli și submultipli ai m², exerciții"><figcaption>6 octombrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p08-curtea.webp" loading="lazy" width="733" height="1167" alt="Pagina din caiet: aria și perimetrul curții"><figcaption>octombrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p09-bazin-suprafete.webp" loading="lazy" width="810" height="1167" alt="Pagina din caiet: bazinul de înot și suprafața neregulată"><figcaption>8 octombrie 2026</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" id="l7">
+    <div class="data">13.10.2026</div>
+    <h2>7. Volumul</h2>
+    <p><span class="hl">Volumul</span> este mărimea fizică prin care se măsoară întinderea unui corp în spațiu. Unitatea în S.I.: [V]<sub>S.I.</sub> = m³.</p>
+    <p>În practică, volumul se măsoară și în <b>litri</b>: <span class="hl">1 l = 1 dm³ = 0,001 m³</span>.</p>
+    <p class="f">V<sub>cub</sub> = l · l · l = l³ &nbsp;&nbsp;·&nbsp;&nbsp; V<sub>paralelipiped</sub> = L · l · h</p>
+    <h3>Corpuri neregulate</h3>
+    <p>Pentru volumul unor corpuri geometrice neregulate se folosesc <b>vase gradate</b> sau <b>cilindri gradați</b> (mensură). V<sub>i</sub> = volumul inițial, V<sub>f</sub> = volumul final.</p>
+    <p class="f">ΔV = V<sub>f</sub> − V<sub>i</sub></p>
+    <div class="ex">V<sub>i</sub> = 15 cm³, V<sub>f</sub> = 20 cm³ ⇒ ΔV = 20 − 15 = <b>5 cm³</b></div>
+    <h3>Multipli și submultipli ai m³</h3>
+    <p class="f">km³ · hm³ · dam³ · <u>m³</u> · dm³ · cm³ · mm³</p>
+    <p>La volume, de la o unitate la următoarea se <b>înmulțește sau se împarte cu 1000</b>.</p>
+    <div class="ex">19 cm³ = 0,000019 m³ = 19 000 mm³ &nbsp;·&nbsp; 0,133 m³ = 133 000 cm³ &nbsp;·&nbsp; 270 m³ = 270 000 000 cm³</div>
+    <div class="ex"><b>Sera:</b> 20 m × 10 m × 2 m. Acoperișul are aria 20 · 10 = <b>200 m²</b>, iar sera are volumul 20 · 10 · 2 = <b>400 m³</b>.</div>
+    <div class="pags">
+      <figure class="pag"><img src="img/p10-frunza-volum.webp" loading="lazy" width="810" height="1231" alt="Pagina din caiet: aria frunzei, test, determinarea volumului"><figcaption>13 octombrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p11-volum.webp" loading="lazy" width="871" height="1231" alt="Pagina din caiet: volumul paralelipipedului, cilindri gradați, multipli ai m³"><figcaption>octombrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p12-recapitulare.webp" loading="lazy" width="878" height="1374" alt="Pagina din caiet: recapitulare, corespondența mărime – unitate"><figcaption>Recapitulare</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" id="l8">
+    <div class="data">22.10.2026 și 03.11.2026</div>
+    <h2>8. Timpul</h2>
+    <p><span class="hl">Timpul</span> este o mărime fizică ce măsoară <b>durata</b> unui eveniment: t → timp, [t]<sub>S.I.</sub> = s.</p>
+    <p>Între momentul în care începe o întâmplare și momentul în care se sfârșește există un <span class="hl">interval de timp</span> sau o <b>durată</b>.</p>
+    <p class="f">Δt = t<sub>f</sub> − t<sub>i</sub> &nbsp; (momentul final − momentul inițial)</p>
+    <div class="ex"><b>Călătorul:</b> pleacă la 21 h 7 min 33 s și ajunge la 2 h 42 min 33 s (după miezul nopții).<br>De la ora 21 până la 24 și încă 2 ore ⇒ t₂ = 26 h 42 min 33 s.<br>Δt = 26 h 42 min 33 s − 21 h 7 min 33 s = 5 h 35 min = 300 min + 35 min = 335 min; 335 · 60 = <b>20 100 s</b>.</div>
+    <div class="ex"><b>Zilele trăite:</b> un an simplu are 365 de zile, un an bisect 366. Pentru 13 ani, din care 3 bisecți: 10 · 365 + 3 · 366 = 3650 + 1098 = 4748 de zile, la care se adaugă zilele rămase.</div>
+    <div class="ex">1 zi = 24 h = 1440 min = 86 400 s &nbsp;·&nbsp; 1 h = 60 min = 3600 s</div>
+    <div class="pags">
+      <figure class="pag"><img src="img/p13-sera-timp.webp" loading="lazy" width="942" height="1374" alt="Pagina din caiet: sera, tema de manual, determinarea timpului"><figcaption>22 octombrie 2026</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="cap">Capitolul 2 – Fenomene mecanice<small>mișcare, repaus, viteză, grafice</small></div>
+
+  <div class="card" id="l9">
+    <div class="data">05.11.2026</div>
+    <h2>9. Corp, mobil, reper, sistem de referință</h2>
+    <p>În fizică, toate obiectele și ființele se numesc <span class="hl">corpuri</span>.</p>
+    <p><span class="hl">Mobilul</span> este un model fizic asociat unui corp, pentru care se neglijează majoritatea proprietăților generale (de exemplu volumul și masa) și se ține cont de proprietatea corpului de a ocupa o anumită <b>poziție</b> la un anumit <b>moment de timp</b>.</p>
+    <p><b>Poziția</b> unui corp se poate afla foarte ușor cunoscând <span class="hl">reperul</span> ales. Unui reper i se poate asocia un <span class="hl">sistem de referință</span>, pentru a obține o poziție a corpului cât mai exactă.</p>
+    <p>Corpurile se pot găsi atât în <b>stare de mișcare</b>, cât și în <b>stare de repaus</b> față de un reper sau sistem de referință ales.</p>
+    <p class="f">Mișcarea și repausul sunt relative.</p>
+    <p>Precizarea poziției unui corp este o preocupare fundamentală în navigație și aviație.</p>
+    <figure class="pag"><img src="img/p14-durata-mecanice.webp" loading="lazy" width="897" height="1315" alt="Pagina din caiet: calculul duratei, Cap. 2 Fenomene mecanice, mobil, reper"><figcaption>5 noiembrie 2026</figcaption></figure>
+  </div>
+
+  <div class="card" id="l10">
+    <div class="data">10.11.2026</div>
+    <h2>10. Mișcare, repaus și traiectorie</h2>
+    <p>Mișcarea și repausul sunt <b>relative</b>: depind de reperul sau sistemul de referință ales.</p>
+    <ul>
+      <li>Dacă poziția unui corp <b>se modifică</b> față de reperul ales, atunci corpul <span class="hl">se mișcă</span>.</li>
+      <li>Dacă poziția corpului <b>nu se modifică</b>, atunci corpul este <span class="hl">în repaus</span>.</li>
+    </ul>
+    <p>Se numește <span class="hl">traiectorie</span> drumul pe care îl parcurge un mobil. Traiectoria poate fi:</p>
+    <ul><li><b>rectilinie</b> (linie dreaptă)</li><li><b>curbilinie</b> (linie curbată)</li><li><b>circulară</b> (cerc)</li></ul>
+    <figure class="pag"><img src="img/p15-traiectorie-viteza.webp" loading="lazy" width="832" height="1297" alt="Pagina din caiet: mișcare și repaus, traiectorie, viteza medie"><figcaption>10 noiembrie 2026</figcaption></figure>
+  </div>
+
+  <div class="card" id="l11">
+    <div class="data">10.11.2026</div>
+    <h2>11. Viteza medie</h2>
+    <div class="ex">Un mobil pleacă din A la ora 8 și ajunge în B la ora 9. d<sub>AB</sub> = 60 km; Δt = t₂ − t₁ = 1 h. Viteza: v<sub>AB</sub> = d<sub>AB</sub> : Δt = 60 km : 1 h = <b>60 km/h</b>.</div>
+    <ul>
+      <li>v<sub>AB</sub> – viteza medie a mobilului pe distanța AB</li>
+      <li>d<sub>AB</sub> – distanța parcursă de mobil</li>
+      <li>Δt – intervalul de timp în care se parcurge această distanță</li>
+    </ul>
+    <p><span class="hl">Viteza medie</span> este mărimea fizică egală cu raportul dintre distanța totală parcursă de un mobil și durata necesară acestei deplasări.</p>
+    <p class="f">v = d : Δt &nbsp;&nbsp;·&nbsp;&nbsp; [v]<sub>S.I.</sub> = [d]<sub>S.I.</sub> : [Δt]<sub>S.I.</sub> = m/s</p>
+    <p>În practică se folosesc și: km/h, m/min, km/min.</p>
+  </div>
+
+  <div class="card" id="l12">
+    <div class="data">12.11 – 17.11.2026</div>
+    <h2>12. Transformarea unităților de viteză</h2>
+    <p class="f">1 km/h = 1000 m : 3600 s = 1/3,6 m/s &nbsp;&nbsp;·&nbsp;&nbsp; 1 m/s = 3,6 km/h</p>
+    <ul>
+      <li>din <b>km/h în m/s</b>: împarți la 3,6 (sau: · 1000 : 3600);</li>
+      <li>din <b>m/s în km/h</b>: înmulțești cu 3,6 (sau: · 0,001 · 3600).</li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Mobilul</th><th>În km/h</th><th>În m/s</th></tr>
+      <tr><td>delfin</td><td>51</td><td>14,1(6)</td></tr>
+      <tr><td>focă</td><td>39</td><td>10,8(3)</td></tr>
+      <tr><td>leopard</td><td>64</td><td>17,(7)</td></tr>
+      <tr><td>câine</td><td>16</td><td>4,(4)</td></tr>
+      <tr><td>tir</td><td>98</td><td>27,(2)</td></tr>
+      <tr><td>Mercedes</td><td>183,6</td><td>51</td></tr>
+      <tr><td>Bugatti</td><td>302,4</td><td>84</td></tr>
+      <tr><td>pește-spadă</td><td>88,92</td><td>24,7</td></tr>
+      <tr><td>anghilă</td><td>11,88</td><td>3,3</td></tr>
+    </table></div>
+    <div class="ex">Alte unități: 108 km/h = 1800 m/min = 3 dam/s &nbsp;·&nbsp; 2,5 m/s = 25 dm/s = 250 cm/s &nbsp;·&nbsp; 200 cm/s = 120 m/min = 7,2 km/h</div>
+    <div class="pags">
+      <figure class="pag"><img src="img/p16-transformari.webp" loading="lazy" width="885" height="1297" alt="Pagina din caiet: transformări de unități de viteză, exerciții cu animale"><figcaption>12 noiembrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p17-tema-mru.webp" loading="lazy" width="769" height="1232" alt="Pagina din caiet: temă, mișcarea rectilinie uniformă"><figcaption>17 noiembrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p19-tema-16-28.webp" loading="lazy" width="909" height="1305" alt="Pagina din caiet: temă, transformări 16–28"><figcaption>Temă · noiembrie 2026</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" id="l13">
+    <div class="data">17.11.2026</div>
+    <h2>13. Mișcarea rectilinie uniformă</h2>
+    <p><span class="hl">Mișcarea rectilinie uniformă</span> este mișcarea în linie dreaptă cu viteză constantă. Corpul parcurge <b>distanțe egale în intervale de timp egale</b>.</p>
+    <p class="f">v = d : t &nbsp;&nbsp;·&nbsp;&nbsp; d = v · t &nbsp;(legea mișcării rectilinii uniforme) &nbsp;&nbsp;·&nbsp;&nbsp; t = d : v</p>
+    <div class="ex"><b>Școala:</b> la 880 m distanță, cu viteza de 4 m/s ⇒ t = 880 : 4 = <b>220 s</b>.</div>
+    <div class="ex"><b>Autovehiculul:</b> între panourile localității sunt 1650 m; intră la 15 h 22 min 36 s și iese la 15 h 24 min 02 s. Δt = 1 min 26 s = 86 s; v = 1650 : 86 ≈ 19,18 m/s ≈ <b>69 km/h</b>, deci peste limita de 50 km/h.</div>
+    <figure class="pag"><img src="img/p18-aplicatii-viteza.webp" loading="lazy" width="846" height="1232" alt="Pagina din caiet: aplicații, autovehiculul și drumul spre școală"><figcaption>17 noiembrie 2026</figcaption></figure>
+  </div>
+
+  <div class="card" id="l14">
+    <div class="data">03.12.2026 și 08.12.2026</div>
+    <h2>14. Graficul mișcării</h2>
+    <p>Desenând graficul mișcării, putem urmări mai ușor cum se schimbă în timp poziția unui corp.</p>
+    <h3>Etapele realizării unui grafic</h3>
+    <div class="ex">Un tren de la București la Iași are mișcare rectilinie uniformă: parcurge 350 km în 5 ore. v = d : Δt = 350 km : 5 h = <b>70 km/h</b>.</div>
+    <ol>
+      <li>Trecem datele într-un <b>tabel</b>: d (km): 0, 70, 140, 210, 280, 350; t (h): 14, 15, 16, 17, 18, 19.</li>
+      <li>Trasăm <b>axele de coordonate</b> (perpendiculare): axa verticală = axa distanței, axa orizontală = axa timpului.</li>
+      <li>Alegem o <b>scară potrivită</b> pe axa timpului și pe axa distanței, apoi marcăm punctele și le unim.</li>
+    </ol>
+    <h3>Cum citim graficul</h3>
+    <ul>
+      <li>Dacă graficul este <b>abrupt</b>, mobilul are o <span class="hl">viteză mai mare</span>; dacă este mai puțin abrupt, are o <span class="hl">viteză mai mică</span>.</li>
+      <li>Pe o porțiune <b>orizontală</b> (de exemplu între orele 17 și 18), distanța nu se schimbă: mobilul este <span class="hl">în repaus</span>.</li>
+    </ul>
+    <p>👉 Exersează în fila <b>📈 Grafice</b>.</p>
+    <div class="pags">
+      <figure class="pag"><img src="img/p20-grafic.webp" loading="lazy" width="954" height="1305" alt="Pagina din caiet: graficul mișcării, trenul București–Iași"><figcaption>3 decembrie 2026</figcaption></figure>
+      <figure class="pag"><img src="img/p21-grafic-repaus.webp" loading="lazy" width="829" height="1303" alt="Pagina din caiet: grafic cu porțiune de repaus"><figcaption>8 decembrie 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRAFICE ============ -->
+<section id="grafice">
+  <div class="card">
+    <h2>Graficul distanță–timp</h2>
+    <p>Pe axa orizontală este <b>timpul</b> (t, în ore), pe axa verticală <b>distanța</b> (d, în km) față de punctul de plecare.</p>
+    <div class="row"><button class="btn" id="gEx1">Trenul din caiet</button><button class="btn sec" id="gEx2">Trenul cu oprire</button></div>
+    <div id="gDemo"></div>
+    <div id="gTab"></div>
+  </div>
+  <div class="card">
+    <h2>Citește graficul</h2>
+    <div class="row"><span class="score" id="gScore">0 / 0</span><button class="btn sec" id="gNew">↻ Alt grafic</button></div>
+    <div id="gBox"></div>
+  </div>
+</section>
+
+<!-- ============ EXERSEZ ============ -->
+<section id="exersez">
+  <div class="card">
+    <h2>Exersează pe capitole</h2>
+    <div class="row">
+      <label>Capitol:
+        <select id="pBank"></select>
+      </label>
+      <span class="score" id="pScore">0 / 0</span>
+    </div>
+    <p class="muted">Numerele se schimbă de fiecare dată; poți scrie zecimalele cu virgulă sau cu punct.</p>
+  </div>
+  <div class="card" id="pBox"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section id="test">
+  <div class="card" id="tStart">
+    <h2>Test de verificare</h2>
+    <p>28 de întrebări amestecate din toate capitolele. Răspunsurile se văd la final, cu explicații. Nota se calculează cu 1 punct din oficiu.</p>
+    <button class="btn green" id="tGo">▶ Începe testul</button>
+  </div>
+  <div id="tBox" style="display:none"></div>
+</section>
+
+</main>
+
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=5"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=1"></script>
+<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=1"></script>
+<script>
+/* ================= CONSTANTE (fundalul) ================= */
+const BG_INTERVAL_MS = 15000;  // la cât timp se schimbă imaginea de fundal
+const BG_FADE_MS = 2000;       // cât durează topirea dintr-o imagine în alta
+// legate de mișcare, stări de agregare și fenomene din caiet: apar primele
+const BG_PRIORITARE = ['galileo', 'newton', 'arhimede', 'torricelli'];
+// fapte verificate (an + o propoziție); desenele sunt în funcția SCENE de mai jos
+const BG_LIST = [
+  { id: 'arhimede', cap: 'Arhimede (c. 287–212 î.Hr.) · a explicat de ce plutesc corpurile: un corp scufundat într-un lichid primește o forță în sus, egală cu greutatea lichidului dezlocuit.' },
+  { id: 'galileo', cap: 'Galileo Galilei (~1583) · după o legendă, a privit un candelabru legănându-se în catedrala din Pisa; a studiat apoi pendulul, care oscilează cu aproape aceeași durată când oscilațiile sunt mici.' },
+  { id: 'newton', cap: 'Isaac Newton (1687) · în „Principia” a explicat mișcarea corpurilor și gravitația; povestea mărului e o anecdotă, nu există dovezi că l-a lovit în cap.' },
+  { id: 'torricelli', cap: 'Evangelista Torricelli (~1643) · cu un tub cu mercur a construit primul barometru: coloana ține cam 76 cm, iar deasupra rămâne vid, pentru că aerul apasă.' },
+  { id: 'volta', cap: 'Alessandro Volta (1800) · a anunțat pila electrică: discuri de zinc și de cupru, separate de pânză înmuiată în apă sărată, dau curent electric continuu.' },
+  { id: 'faraday', cap: 'Michael Faraday (1831) · a descoperit inducția electromagnetică: un magnet care se mișcă într-o bobină produce curent electric.' },
+  { id: 'edison', cap: 'Thomas Edison (1879) · a realizat un bec practic, cu filament de carbon, testat cu succes în octombrie 1879 (Joseph Swan lucrase independent la un bec asemănător).' },
+  { id: 'curie', cap: 'Marie și Pierre Curie (1898) · au descoperit poloniul și radiul; Marie a introdus termenul „radioactivitate”.' },
+  { id: 'einstein', cap: 'Albert Einstein (1905) · teoria relativității restrânse: viteza luminii este aceeași pentru toți observatorii, iar timpul și spațiul măsurate depind de mișcarea lor.' },
+  { id: 'rontgen', cap: 'Wilhelm Röntgen (1895) · într-o seară de noiembrie a observat razele X, care trec prin corpuri și arată oasele; în 1901 a primit primul Nobel pentru fizică.' },
+  { id: 'tesla', cap: 'Nikola Tesla (1887–1888) · a inventat motorul electric cu curent alternativ, brevetat în 1888; compania Westinghouse a obținut licența.' },
+];
+
+/* ================= UTILITARE ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const one = a => a[rnd(0, a.length - 1)];
+const pick = (a, n) => shuffle(a).slice(0, n);
+const R = (x, d = 6) => Math.round(x * 10 ** d) / 10 ** d;
+const fmt = x => { const s = String(R(x)).replace('.', ','); const [i, z] = s.split(','); return (Math.abs(+i) >= 10000 ? i.replace(/\B(?=(\d{3})+$)/g, ' ') : i) + (z ? ',' + z : ''); };
+const pad = n => String(n).padStart(2, '0');
+// numărul scris de elev: virgulă sau punct, spații între mii, unitatea după număr
+const num = s => { const m = String(s).replace(/−/g, '-').replace(/(\d)[\s ]+(?=\d{3}(\D|$))/g, '$1').match(/-?\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(',', '.')) : NaN; };
+const uniq = list => { const v = new Set(); return list.filter(q => { const k = q.type + '|' + q.q; if (v.has(k)) return false; v.add(k); return true; }); };
+// m (grilă): primul răspuns e cel corect; playerul amestecă variantele la afișare
+const M = (q, ok, wrong, why, extra) => ({ type: 'mcq', q, options: [...new Set([ok, ...wrong].map(String))], answer: 0, why, ...extra });
+const TF = (q, v, why) => ({ type: 'tf', q, answer: v, why });
+const CL = (q, categories, items, why) => ({ type: 'classify', q, categories, items: items.map(([t, c]) => ({ t, c })), why });
+// răspuns numeric de scris; tol = toleranța (implicit aproape exact)
+const F = (q, val, unit, why, o = {}) => { const v = R(val); return { type: 'fill', q, answers: [fmt(v)], show: fmt(o.show != null ? o.show : v) + (unit ? ' ' + unit : ''), hint: 'Scrie numărul (poți folosi virgulă).' + (unit ? ' Unitatea: ' + unit + '.' : ''), num: true, val: v, tol: o.tol, why }; };
+// variante greșite pentru un număr (puteri ale lui 10 greșite etc.)
+const W = (ans, unit = '', k = 3) => shuffle([10, .1, 100, .01, 1000, .001, 2, .5, 3.6, 1 / 3.6].map(m => R(ans * m))).filter(v => v > 0 && v !== R(ans)).filter((v, i, a) => a.indexOf(v) === i).slice(0, k).map(v => fmt(v) + (unit ? ' ' + unit : ''));
+const MN = (q, ans, unit, why) => M(q, fmt(ans) + (unit ? ' ' + unit : ''), W(ans, unit), why);
+
+/* ================= BANCA 1: Ce este fizica ================= */
+const B_FIZ = () => [
+  M('Ce studiază <b>fizica</b>?', 'fenomenele naturii', ['cuvintele și propozițiile', 'istoria popoarelor', 'limbile străine'], 'Fizica este o știință a naturii care studiază fenomene ale naturii.'),
+  M('Care dintre acestea este un <b>fenomen al naturii</b>?', one(['fulgerul', 'cutremurul', 'ploaia', 'uraganul', 'tunetul']), ['banca din clasă', 'caietul', 'un pix'], 'Cutremurul, ploaia, fulgerul, tunetul și uraganul sunt fenomene ale naturii.'),
+  M('Care dintre acestea este o disciplină înrudită cu fizica?', one(['matematica', 'geografia', 'biologia', 'astronomia', 'chimia']), ['gramatica', 'desenul', 'educația muzicală'], 'Fizica este înrudită cu matematica, geografia, biologia, astronomia și chimia.'),
+  M('Care dintre acestea este un fel de fenomene cercetate de fizicieni?', 'fenomenele ' + one(['mecanice', 'termice', 'optice']), ['fenomenele gramaticale', 'fenomenele istorice', 'fenomenele muzicale'], 'Fizicienii cercetează fenomene mecanice, termice, electrice și magnetice, optice.'),
+  M('Ce este <b>experimentul</b>?', 'reproducerea fenomenului cu aparate speciale, în condițiile cele mai favorabile studierii lui', ['o poveste despre un fenomen', 'o formulă de calcul', 'un fenomen care nu se poate repeta'], 'Experimentul reproduce fenomenul fizic, cu aparate speciale, în timpul lecției.'),
+  TF('Fizica este o știință a naturii.', true, 'Fizica studiază fenomene ale naturii.'),
+  TF('Cutremurul este un fenomen al naturii.', true, 'Cutremurul, ca ploaia sau fulgerul, este un fenomen al naturii.'),
+  TF('Fizicienii cercetează fenomenele fizice fără niciun instrument.', false, 'Fizicienii cercetează fenomenele cu ajutorul instrumentelor.'),
+  CL('Pune fiecare fenomen în grupa potrivită.', ['mecanic', 'termic', 'electric sau magnetic', 'optic'],
+    pick([['o minge care se rostogolește', 0], ['gheața care se topește', 1], ['un magnet care atrage un cui', 2], ['lumina care trece printr-o lupă', 3], ['apa care fierbe', 1], ['un pieptene electrizat care atrage hârtia', 2]], 4),
+    'Mișcarea ține de fenomenele mecanice, încălzirea și topirea de cele termice, magnetul și electrizarea de cele electrice și magnetice, lumina de cele optice.'),
+];
+
+/* ================= BANCA 2: Corpuri și proprietăți ================= */
+const B_COR = () => [
+  M('Obiectele din jurul nostru se numesc, în fizică,', 'corpuri', ['fenomene', 'mărimi', 'experimente'], 'În fizică, obiectele se numesc corpuri.'),
+  M('Care sunt stările de agregare ale corpurilor?', 'solid, lichid, gaz', ['cald, rece, călduț', 'mic, mijlociu, mare', 'roșu, galben, albastru'], 'Corpurile se pot găsi în trei stări de agregare: solid, lichid, gaz.'),
+  M('Care dintre acestea este un <b>simț</b> al omului?', one(['văzul', 'mirosul', 'pipăitul', 'gustul', 'auzul']), ['socotitul', 'scrisul', 'măsuratul'], 'Simțurile sunt: văz, miros, pipăit, gust, auz.'),
+  M('Care dintre acestea este o <b>proprietate fizică</b> a unui corp?', one(['forma', 'culoarea', 'mirosul', 'starea de agregare', 'starea de încălzire']), ['numele proprietarului', 'prețul din magazin', 'ziua de naștere'], 'Proprietăți fizice: formă, culoare, stare de agregare, miros, întindere spațială, stare de încălzire.'),
+  (() => { const P = [['în mișcare', 'mecanică'], ['cald sau rece', 'de încălzire'], ['care se electrizează', 'de electrizare'], ['care se magnetizează', 'de magnetizare'], ['luminat', 'optică']]; const p = one(P);
+    return M(`Starea fizică a unui corp ${p[0]} este starea…`, p[1], P.map(x => x[1]).filter(x => x !== p[1]).slice(0, 3), 'Stările fizice: mecanică, de încălzire, de electrizare, de magnetizare, optică.'); })(),
+  CL('În ce stare de agregare se află, în mod obișnuit, fiecare corp?', ['solid', 'lichid', 'gaz'],
+    pick([['lemnul', 0], ['apa din pahar', 1], ['aerul', 2], ['piatra', 0], ['uleiul', 1], ['aburul', 2], ['gheața', 0]], 4), 'Solidele își păstrează forma, lichidele curg, gazele ocupă tot spațiul disponibil.'),
+  TF('Mirosul este o proprietate fizică a corpurilor.', true, 'Mirosul se numără printre proprietățile fizice din caiet.'),
+  TF('Omul are șase simțuri: văz, miros, pipăit, gust, auz și gândire.', false, 'Cele cinci simțuri sunt: văz, miros, pipăit, gust, auz.'),
+];
+
+/* ================= BANCA 3: Mărimi fizice ================= */
+const MS = [['lungimea', 'm'], ['masa', 'kg'], ['timpul', 's'], ['temperatura', 'K'], ['intensitatea curentului electric', 'A'], ['intensitatea luminoasă', 'cd'], ['cantitatea de substanță', 'mol']];
+const B_MAR = () => {
+  const m = one(MS), n = one(MS.filter(x => x !== m));
+  return [
+    M('A <b>clasifica</b> corpurile unei mulțimi înseamnă…', 'a le împărți în grupe, după un criteriu', ['a le aranja crescător după un criteriu', 'a le număra', 'a le desena'], 'Clasificarea împarte corpurile în grupe (clase) după un criteriu; ordonarea le aranjează crescător sau descrescător.'),
+    M('A <b>ordona</b> corpurile unei mulțimi înseamnă…', 'a le aranja în ordine crescătoare sau descrescătoare', ['a le împărți în grupe', 'a le colora', 'a le arunca'], 'Ordonarea are nevoie de un criteriu de ordonare (o proprietate care se poate măsura).'),
+    M('Care proprietate <b>poate</b> fi criteriu de ordonare?', one(['lungimea', 'aria', 'volumul', 'temperatura', 'greutatea']), ['gustul', 'mirosul', 'starea de agregare'], 'Pot fi criterii de ordonare lungimea, aria, volumul, temperatura, greutatea.'),
+    M('Care proprietate <b>nu</b> poate fi criteriu de ordonare?', one(['gustul', 'mirosul', 'starea de agregare']), ['lungimea', 'aria', 'temperatura'], 'Gustul, mirosul și starea de agregare nu se pot ordona crescător.'),
+    M('Mărimea fizică este asociată unei proprietăți…', 'măsurabile', ['colorate', 'simțite doar de unii oameni', 'care nu se schimbă niciodată'], 'Mărimea fizică este asociată unei proprietăți măsurabile.'),
+    M(`Unitatea de măsură în S.I. pentru <b>${m[0]}</b> este…`, m[1], MS.map(x => x[1]).filter(x => x !== m[1]).slice(0, 3), 'Mărimile fundamentale și unitățile lor: m, kg, s, K, A, cd, mol.'),
+    M(`Ce mărime fundamentală se măsoară în <b>${n[1]}</b>?`, n[0], MS.map(x => x[0]).filter(x => x !== n[0]).slice(0, 3), 'Fiecărei mărimi fizice i se atribuie o unitate de măsură.'),
+    M('Câte mărimi fizice fundamentale are tabelul din caiet (Sistemul Internațional)?', '7', ['3', '4', '12'], 'Cele 7: lungime, masă, timp, temperatură, intensitatea curentului, intensitatea luminoasă, cantitatea de substanță.'),
+    TF('Fiecărei mărimi fizice i se atribuie o unitate de măsură.', true, 'Așa se pot compara măsurătorile.'),
+  ];
+};
+
+/* ================= LUNGIME ȘI ERORI ================= */
+const LU = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+const sup = (u, p) => p === 1 ? u : u + (p === 2 ? '²' : '³');
+// transformare între unități de lungime (pas 10), arie (pas 100) sau volum (pas 1000)
+function convQ(p, mcq) {
+  const step = 10 ** p, i = rnd(0, 6); let j; do { j = Math.max(0, Math.min(6, i + rnd(-3, 3))); } while (j === i);
+  const v = one([rnd(1, 99), rnd(11, 999) / 10, rnd(101, 999) / 100]), ans = R(v * step ** (j - i));
+  if (ans > 1e9 || ans < 1e-6) return null;
+  const a = sup(LU[i], p), b = sup(LU[j], p), pasi = Math.abs(j - i);
+  const why = j > i ? `Mergi ${pasi} ${pasi === 1 ? 'pas' : 'pași'} spre unități mai mici, deci înmulțești cu ${fmt(step)} la fiecare pas (în total cu ${fmt(step ** pasi)}).`
+    : `Mergi ${pasi} ${pasi === 1 ? 'pas' : 'pași'} spre unități mai mari, deci împarți la ${fmt(step)} la fiecare pas (în total la ${fmt(step ** pasi)}).`;
+  const q = `Transformă: <b>${fmt(v)} ${a}</b> = ? ${b}`;
+  return mcq ? MN(q, ans, b, why) : F(q, ans, b, why);
+}
+const convs = (p, k, mcq) => { const o = []; let g = 0; while (o.length < k && g++ < 80) { const x = convQ(p, mcq && o.length % 2 === 0); if (x) o.push(x); } return o; };
+
+const B_LUN = () => {
+  const out = [
+    M('Cu ce se măsoară <b>direct</b> lungimea?', one(['rigla', 'metrul', 'șublerul', 'micrometrul']), ['cronometrul', 'termometrul', 'balanța'], 'Lungimea se măsoară direct cu instrumente de măsură: metrul, rigla, șublerul, micrometrul.'),
+    M('Unitatea de măsură pentru lungime în Sistemul Internațional este…', 'metrul (m)', ['kilometrul (km)', 'centimetrul (cm)', 'secunda (s)'], 'În S.I., [l] = m.'),
+    M('Dacă l<sub>bancă</sub> = 5 · l<sub>pix</sub>, ce rol are pixul?', 'este unitatea de măsură aleasă (etalonul)', ['este valoarea numerică', 'este rezultatul măsurării', 'nu are niciun rol'], 'Pixul este etalonul; 5 este valoarea numerică a lungimii.'),
+    ...convs(1, 4, true),
+  ];
+  // valoarea medie din 3 sau 4 măsurători (în zecimi), cu media exactă
+  for (let k = 0; k < 2; k++) {
+    const n = rnd(3, 4), mz = rnd(100, 300); const t = Array.from({ length: n - 1 }, () => mz + rnd(-3, 3)); t.push(n * mz - t.reduce((a, b) => a + b, 0));
+    const u = one(['cm', 'm']), ls = t.map(x => x / 10);
+    out.push(F(`${n} elevi măsoară aceeași lungime și obțin: ${ls.map(x => fmt(x) + ' ' + u).join('; ')}. Care este valoarea medie?`, mz / 10, u, `l̄ = (${ls.map(fmt).join(' + ')}) : ${n} = ${fmt(mz / 10)} ${u}.`));
+    const i = rnd(0, n - 1), e = R(mz / 10 - ls[i], 3);
+    out.push(F(`Valoarea medie a unor măsurători este l̄ = <b>${fmt(mz / 10)} ${u}</b>, iar una dintre ele este l = <b>${fmt(ls[i])} ${u}</b>. Cât este eroarea Δl = l̄ − l?`, e, u, `Δl = ${fmt(mz / 10)} − ${fmt(ls[i])} = ${fmt(e)} ${u}.`));
+  }
+  out.push(TF('Eroarea Δl se calculează cu formula Δl = l̄ − l.', true, 'Δ (delta) reprezintă o diferență: valoarea medie minus măsurătoare.'));
+  out.push(TF('Rigla și metrul sunt instrumente cu care se măsoară direct lungimea.', true, 'Măsurarea directă folosește instrumente de măsură.'));
+  return out;
+};
+
+/* ================= ARII ================= */
+const B_ARI = () => {
+  const out = [
+    M('Unitatea de măsură pentru arie în S.I. este…', 'm²', ['m', 'm³', 'km'], 'Aria se măsoară în m²: [A] = m².'),
+    M('Aria unui <b>triunghi</b> se calculează cu formula…', 'A = (B · h) : 2', ['A = B · h', 'A = l · l', 'A = (B + b) · h'], 'Triunghi: baza ori înălțimea, supra 2.'),
+    M('Aria unui <b>trapez</b> se calculează cu formula…', 'A = ((B + b) · h) : 2', ['A = (B · h) : 2', 'A = L · l', 'A = B + b + h'], 'Trapez: (baza mare + baza mică) · înălțimea, supra 2.'),
+    TF('1 ar = 100 m².', true, 'Un ar este un teren de 10 m pe 10 m.'),
+    TF('1 ha = 1000 m².', false, '1 ha = 10 000 m².'),
+    M('Cu ce se înmulțește sau se împarte la trecerea de la o unitate de arie la următoarea?', '100', ['10', '1000', '60'], 'La arii, pasul este 100 (la lungimi 10, la volume 1000).'),
+    ...convs(2, 4, true),
+  ];
+  const l = rnd(2, 15); out.push(F(`Un pătrat are latura de <b>${l} m</b>. Care este aria lui?`, l * l, 'm²', 'A = l · l = l².'));
+  const L = rnd(5, 30), l2 = rnd(2, L - 1); out.push(F(`Un dreptunghi are lungimea <b>${L} m</b> și lățimea <b>${l2} m</b>. Care este aria lui?`, L * l2, 'm²', 'A = L · l.'));
+  const B = rnd(3, 20), h = 2 * rnd(1, 8); out.push(F(`Un triunghi are baza <b>${B} cm</b> și înălțimea <b>${h} cm</b>. Care este aria lui?`, B * h / 2, 'cm²', `A = (B · h) : 2 = (${B} · ${h}) : 2.`));
+  const B2 = rnd(8, 20), b2 = rnd(2, 7), h2 = 2 * rnd(1, 6); out.push(F(`Un trapez are baza mare <b>${B2} m</b>, baza mică <b>${b2} m</b> și înălțimea <b>${h2} m</b>. Care este aria lui?`, (B2 + b2) * h2 / 2, 'm²', `A = ((B + b) · h) : 2 = ((${B2} + ${b2}) · ${h2}) : 2.`));
+  const L3 = rnd(6, 25), l3 = rnd(2, 9); out.push(F(`Aria unui dreptunghi este <b>${L3 * l3} m²</b>, iar lungimea <b>${L3} m</b>. Cât este lățimea?`, l3, 'm', `l = A : L = ${L3 * l3} : ${L3}.`));
+  const ha = rnd(1, 9), ar = rnd(2, 30);
+  out.push(F(`Un teren are <b>${ha} ha</b>. Câți m² are?`, ha * 10000, 'm²', '1 ha = 10 000 m².'));
+  out.push(F(`Un teren are <b>${ar} ari</b>. Câți m² are?`, ar * 100, 'm²', '1 ar = 100 m².'));
+  const m2 = rnd(1, 40); out.push(F(`Transformă: <b>${m2} m²</b> = ? cm²`, m2 * 10000, 'cm²', 'De la m² la cm² sunt 2 pași, deci · 100 · 100 = · 10 000.'));
+  // suprafață neregulată pe hârtie milimetrică (pătrățele cu latura de 0,5 cm)
+  const N = rnd(20, 150), J = 2 * rnd(2, 20); out.push(F(`Ai desenat o frunză pe hârtie milimetrică, cu pătrățele de latura 0,5 cm: <b>${N}</b> pătrățele întregi și <b>${J}</b> jumătăți. Care este aria frunzei?`, 0.25 * (N + J / 2), 'cm²', `A = 0,25 · (${N} + ${J} : 2) = 0,25 · ${N + J / 2}.`));
+  const zl = rnd(4, 12), zh = rnd(3, 6), r = rnd(2, 4); out.push(F(`Un zid de <b>${zl} m</b> pe <b>${zh} m</b> se vopsește cu ${r} l de vopsea pe fiecare m². Câți litri sunt necesari?`, zl * zh * r, 'l', `Aria = ${zl} · ${zh} = ${zl * zh} m²; ${zl * zh} · ${r} litri.`));
+  // plăci de gresie: numărul trebuie să fie întreg
+  for (let g = 0; g < 40; g++) {
+    const a = rnd(3, 8), b = rnd(3, 8), t = one([[10, 20], [20, 20], [20, 25], [25, 20], [40, 40], [50, 50], [20, 30], [15, 20]]), cnt = a * b * 10000 / (t[0] * t[1]);
+    if (Number.isInteger(cnt) && cnt < 5000) { out.push(F(`O cameră de <b>${a} m</b> pe <b>${b} m</b> se acoperă cu plăci de <b>${t[0]} cm</b> pe <b>${t[1]} cm</b>. Câte plăci sunt necesare?`, cnt, 'plăci', `Camera: ${a * b} m² = ${fmt(a * b * 10000)} cm²; o placă: ${t[0] * t[1]} cm²; ${fmt(a * b * 10000)} : ${t[0] * t[1]} = ${cnt}.`)); break; }
+  }
+  return out;
+};
+
+/* ================= VOLUME ================= */
+const B_VOL = () => {
+  const out = [
+    M('Unitatea de măsură pentru volum în S.I. este…', 'm³', ['m²', 'm', 'l/s'], 'Volumul se măsoară în m³: [V] = m³.'),
+    M('Cu ce se înmulțește sau se împarte la trecerea de la o unitate de volum la următoarea?', '1000', ['10', '100', '60'], 'La volume, pasul este 1000.'),
+    M('Cum se calculează volumul unui <b>paralelipiped</b>?', 'V = L · l · h', ['V = L · l', 'V = l · l', 'V = (B · h) : 2'], 'Lungime ori lățime ori înălțime.'),
+    M('Cu ce se măsoară volumul unui corp cu formă neregulată?', 'cu un cilindru gradat', ['cu o riglă', 'cu un cronometru', 'cu un termometru'], 'Se citește volumul inițial și cel final în cilindrul gradat: ΔV = V<sub>f</sub> − V<sub>i</sub>.'),
+    TF('1 l = 1 dm³.', true, 'Un litru este un decimetru cub.'),
+    TF('1 m³ = 100 dm³.', false, '1 m³ = 1000 dm³.'),
+    ...convs(3, 4, true),
+  ];
+  const l = rnd(2, 9); out.push(F(`Un cub are muchia de <b>${l} cm</b>. Care este volumul lui?`, l ** 3, 'cm³', 'V = l · l · l = l³.'));
+  const a = rnd(3, 12), b = rnd(2, 9), c = rnd(2, 6); out.push(F(`Un paralelipiped are dimensiunile <b>${a} m</b>, <b>${b} m</b> și <b>${c} m</b>. Care este volumul lui?`, a * b * c, 'm³', `V = L · l · h = ${a} · ${b} · ${c}.`));
+  const vi = rnd(10, 60), d = rnd(3, 25); out.push(F(`Într-un cilindru gradat sunt <b>${vi} cm³</b> de apă. După ce scufunzi o piatră, nivelul urcă la <b>${vi + d} cm³</b>. Cât este volumul pietrei?`, d, 'cm³', `ΔV = V<sub>f</sub> − V<sub>i</sub> = ${vi + d} − ${vi}.`));
+  const lt = rnd(2, 50) * 10; out.push(F(`Un rezervor are <b>${lt} l</b>. Câți m³ are?`, lt / 1000, 'm³', '1 l = 1 dm³ = 0,001 m³.'));
+  const s1 = rnd(10, 30), s2 = rnd(5, 12), s3 = rnd(2, 4); out.push(F(`O seră are <b>${s1} m</b> pe <b>${s2} m</b> și înălțimea de <b>${s3} m</b>. Care este volumul ei?`, s1 * s2 * s3, 'm³', 'V = L · l · h.'));
+  const ac = [rnd(3, 8), rnd(2, 5), rnd(2, 4)]; out.push(F(`Un acvariu are interiorul de <b>${ac[0]} dm</b> pe <b>${ac[1]} dm</b> și înălțimea <b>${ac[2]} dm</b>. Câți litri de apă încap în el?`, ac[0] * ac[1] * ac[2], 'l', 'V = L · l · h în dm³, iar 1 dm³ = 1 l.'));
+  return out;
+};
+
+/* ================= TIMP ================= */
+const B_TIM = () => {
+  const out = [
+    M('Unitatea de măsură pentru timp în S.I. este…', 'secunda (s)', ['minutul (min)', 'ora (h)', 'ziua'], '[t] = s.'),
+    M('Cum se calculează intervalul de timp (durata)?', 'Δt = t<sub>f</sub> − t<sub>i</sub>', ['Δt = t<sub>f</sub> + t<sub>i</sub>', 'Δt = t<sub>i</sub> − t<sub>f</sub>', 'Δt = t<sub>f</sub> · t<sub>i</sub>'], 'Momentul final minus momentul inițial.'),
+    TF('Între începutul și sfârșitul unei întâmplări există un interval de timp, numit și durată.', true, 'Δt este durata.'),
+  ];
+  const h1 = rnd(6, 14), m1 = rnd(0, 59), mm = rnd(40, 400), tot = h1 * 60 + m1 + mm, h2 = Math.floor(tot / 60), m2 = tot % 60;
+  if (h2 < 24) out.push(F(`Un tren pleacă la <b>${h1}:${pad(m1)}</b> și ajunge la <b>${h2}:${pad(m2)}</b>. Cât durează drumul, în minute?`, mm, 'min', `Δt = t<sub>f</sub> − t<sub>i</sub> = (${h2} h ${m2} min) − (${h1} h ${m1} min) = ${mm} min.`));
+  const sh = rnd(21, 23), sm = rnd(0, 59), eh = rnd(1, 3), em = rnd(0, 59), dur = (24 * 60 - (sh * 60 + sm)) + eh * 60 + em;
+  out.push(F(`Un călător pleacă la <b>${sh} h ${sm} min</b> și ajunge a doua zi la <b>${eh} h ${em} min</b>. Cât a durat călătoria, în minute?`, dur, 'min', `Până la miezul nopții: ${24 * 60 - (sh * 60 + sm)} min; apoi ${eh * 60 + em} min.`));
+  const C = [['h', 'min', 60], ['min', 's', 60], ['h', 's', 3600], ['zile', 'ore', 24], ['zile', 'min', 1440]];
+  for (let k = 0; k < 3; k++) { const c = one(C), v = one([rnd(2, 12), rnd(1, 9) + .5]); out.push(F(`Transformă: <b>${fmt(v)} ${c[0]}</b> = ? ${c[1]}`, v * c[2], c[1], `1 ${c[0]} = ${fmt(c[2])} ${c[1]}.`)); }
+  const s = rnd(2, 9) * 300; out.push(F(`Transformă: <b>${fmt(s)} s</b> = ? min`, s / 60, 'min', '1 min = 60 s, deci împarți la 60.'));
+  return out;
+};
+
+/* ================= FENOMENE MECANICE ================= */
+const B_MEC = () => [
+  M('Ce este <b>mobilul</b>?', 'un model fizic asociat unui corp, pentru care contează poziția la un moment de timp', ['un corp care nu se poate mișca', 'o unitate de măsură', 'un instrument de măsurat timpul'], 'Pentru mobil se neglijează volumul și masa; se ține cont de poziție și de momentul de timp.'),
+  M('Poziția unui corp se află ușor dacă se cunoaște…', 'reperul ales', ['culoarea corpului', 'masa corpului', 'numele corpului'], 'Reperului i se poate asocia un sistem de referință.'),
+  M('Despre mișcare și repaus se spune că sunt…', 'relative', ['absolute', 'egale', 'imposibile'], 'Depind de reperul sau sistemul de referință ales.'),
+  M('Ce este <b>traiectoria</b>?', 'drumul pe care îl parcurge un mobil', ['viteza mobilului', 'timpul în care se mișcă mobilul', 'masa mobilului'], 'Traiectoria poate fi rectilinie, curbilinie sau circulară.'),
+  M('Care dintre acestea este un fel de traiectorie?', one(['rectilinie', 'curbilinie', 'circulară']), ['colorată', 'rece', 'grea'], 'Rectilinie (linie dreaptă), curbilinie (curbă), circulară (cerc).'),
+  M('Dacă poziția unui corp <b>nu se modifică</b> față de reper, corpul este…', 'în repaus', ['în mișcare', 'în cădere', 'fără traiectorie'], 'Poziție schimbată ⇒ mișcare; poziție neschimbată ⇒ repaus.'),
+  TF('Un pasager așezat în tren este în repaus față de tren și în mișcare față de peron.', true, 'Mișcarea și repausul sunt relative: depind de reper.'),
+  TF('Un corp poate fi în repaus față de un reper și în mișcare față de altul.', true, 'Aceasta înseamnă că mișcarea este relativă.'),
+  TF('Mobilul și corpul au întotdeauna același volum și aceeași masă în model.', false, 'Pentru mobil se neglijează majoritatea proprietăților, de exemplu volumul și masa.'),
+  CL('Ce traiectorie are fiecare mobil (aproximativ)?', ['rectilinie', 'curbilinie', 'circulară'],
+    pick([['un tren pe un tronson drept', 0], ['o piatră căzând vertical', 0], ['o minge aruncată oblic', 1], ['vârful acului secundar al unui ceas', 2], ['o mașină într-o curbă', 1], ['un punct de pe marginea unui disc care se rotește', 2]], 4), 'Linie dreaptă: rectilinie; linie curbată: curbilinie; cerc: circulară.'),
+];
+
+/* ================= VITEZA ================= */
+const B_VIT = () => {
+  const out = [
+    M('Cum se calculează viteza medie?', 'v = d : Δt', ['v = d · Δt', 'v = Δt : d', 'v = d + Δt'], 'Viteza medie este raportul dintre distanța parcursă și durata deplasării.'),
+    M('Unitatea de măsură pentru viteză în S.I. este…', 'm/s', ['km', 's', 'm²/s'], '[v] = [d] : [Δt] = m/s.'),
+    M('În mișcarea rectilinie uniformă, mobilul parcurge…', 'distanțe egale în intervale de timp egale', ['distanțe tot mai mari în timp egal', 'aceeași distanță în orice timp', 'distanțe egale în timpi tot mai mari'], 'Traiectorie dreaptă, viteză constantă.'),
+    M('Care formulă dă distanța în mișcarea rectilinie uniformă?', 'd = v · t', ['d = v : t', 'd = t : v', 'd = v + t'], 'Din v = d : t rezultă d = v · t și t = d : v.'),
+    M('Care formulă dă timpul în mișcarea rectilinie uniformă?', 't = d : v', ['t = d · v', 't = v : d', 't = d − v'], 'Din v = d : t.'),
+  ];
+  let t = one([2, 3, 4, 5, 6]), v = rnd(3, 12) * 10;
+  out.push(F(`Un autoturism parcurge <b>${v * t} km</b> în <b>${t} h</b>, cu mișcare rectilinie uniformă. Care este viteza lui?`, v, 'km/h', `v = d : t = ${v * t} : ${t}.`));
+  t = one([.5, 1.5, 2, 2.5, 3]); v = rnd(2, 10) * 10;
+  out.push(F(`Un biciclist merge cu viteza de <b>${v} km/h</b> timp de <b>${fmt(t)} h</b>. Ce distanță parcurge?`, v * t, 'km', `d = v · t = ${v} · ${fmt(t)}.`));
+  t = one([.5, 1.5, 2, 2.5, 3, 4, 5]); v = rnd(3, 10) * 10;
+  out.push(F(`Un tren cu viteza de <b>${v} km/h</b> are de parcurs <b>${fmt(v * t)} km</b>. Cât durează drumul?`, t, 'h', `t = d : v = ${fmt(v * t)} : ${v}.`));
+  const vs = one([2, 4, 5, 8, 10]), ts = rnd(5, 30) * 10; out.push(F(`Școala este la <b>${vs * ts} m</b>. Un elev merge cu <b>${vs} m/s</b>. În cât timp ajunge?`, ts, 's', `t = d : v = ${vs * ts} : ${vs}.`));
+  const t0 = rnd(6, 14), dt = rnd(3, 6), vv = rnd(5, 12) * 10; out.push(F(`Un tren pleacă la ora <b>${t0}</b> și ajunge la ora <b>${t0 + dt}</b>, parcurgând <b>${vv * dt} km</b>. Care este viteza lui medie?`, vv, 'km/h', `Δt = ${t0 + dt} − ${t0} = ${dt} h; v = ${vv * dt} : ${dt}.`));
+  const ms = rnd(8, 20), kmh = R(ms * 3.6, 2);
+  out.push(M(`Un autovehicul trece prin localitate cu <b>${ms} m/s</b>. Depășește limita de 50 km/h?`, kmh > 50 ? 'Da' : 'Nu', [kmh > 50 ? 'Nu' : 'Da', 'Nu se poate afla', 'Doar dacă plouă'], `${ms} m/s = ${fmt(kmh)} km/h, ${kmh > 50 ? 'mai mult' : 'mai puțin'} decât 50 km/h.`));
+  return out;
+};
+
+/* ================= TRANSFORMĂRI DE VITEZĂ ================= */
+const B_TRA = () => {
+  const out = [
+    M('Cum transformi o viteză din <b>km/h în m/s</b>?', 'o împarți la 3,6', ['o înmulțești cu 3,6', 'o împarți la 60', 'o înmulțești cu 1000'], '1 km/h = 1000 m : 3600 s = 1 : 3,6 m/s.'),
+    M('Cum transformi o viteză din <b>m/s în km/h</b>?', 'o înmulțești cu 3,6', ['o împarți la 3,6', 'o înmulțești cu 60', 'o împarți la 1000'], '1 m/s = 3,6 km/h.'),
+    TF('1 m/s = 3,6 km/h.', true, '3600 s : 1000 m = 3,6.'),
+  ];
+  const k = rnd(2, 25); out.push(F(`Transformă: <b>${fmt(R(k * 3.6, 2))} km/h</b> = ? m/s`, k, 'm/s', 'Împarți la 3,6.'));
+  const k2 = rnd(1, 9) * 3; const kmh = k2 * 3.6; out.push(F(`Transformă: <b>${fmt(k2)} m/s</b> = ? km/h`, R(kmh, 2), 'km/h', 'Înmulțești cu 3,6.'));
+  const vv = one([39, 51, 64, 16, 98, 22, 47]); out.push(F(`Un animal aleargă cu <b>${vv} km/h</b>. Transformă în m/s, rotunjit la o zecimală.`, vv / 3.6, 'm/s', `${vv} : 3,6 ≈ ${fmt(R(vv / 3.6, 1))} m/s (rotunjit).`, { tol: 0.051, show: R(vv / 3.6, 1) }));
+  const mh = rnd(1, 20) * 36; out.push(F(`Transformă: <b>${mh} m/h</b> = ? m/s`, mh / 3600, 'm/s', '1 h = 3600 s, deci împarți la 3600.'));
+  const kk = rnd(2, 20) * 6; out.push(F(`Transformă: <b>${kk} km/h</b> = ? m/min`, kk * 1000 / 60, 'm/min', '1 km = 1000 m și 1 h = 60 min: (km/h · 1000) : 60.'));
+  const cs = rnd(1, 40) * 5; out.push(F(`Transformă: <b>${cs} cm/s</b> = ? m/min`, cs * 60 / 100, 'm/min', '1 cm = 0,01 m și 1 s = 1 min : 60: cm/s · 60 : 100.'));
+  // care e cea mai mare viteză?
+  for (let g = 0; g < 20; g++) {
+    const a = rnd(3, 25), b = rnd(10, 90), c = rnd(100, 1500); const v = [[a, a + ' m/s'], [R(b / 3.6), b + ' km/h'], [R(c / 60), c + ' m/min']];
+    const s = v.map(x => x[0]); if (new Set(s).size < 3 || Math.abs(Math.max(...s) - [...s].sort((x, y) => y - x)[1]) < .3) continue;
+    const top = v.reduce((x, y) => y[0] > x[0] ? y : x);
+    out.push(M('Care dintre aceste viteze este <b>cea mai mare</b>?', top[1], v.filter(x => x !== top).map(x => x[1]).concat(['sunt toate egale']), `În m/s: ${v.map(x => x[1] + ' ≈ ' + fmt(R(x[0], 2)) + ' m/s').join('; ')}.`)); break;
+  }
+  return out;
+};
+
+/* ================= GRAFICE ================= */
+const LET = 'ABCDEFGHIJKL';
+function genGraf() {
+  const n = rnd(5, 7), t0 = rnd(6, 14), rest = rnd(1, n - 2); let sp, ok;
+  do { sp = Array.from({ length: n }, () => one([20, 30, 40, 50, 60, 70, 80, 90])); sp[rest] = 0; const nz = sp.filter(x => x > 0), mx = Math.max(...nz); ok = nz.filter(x => x === mx).length === 1 && new Set(nz).size >= 3; } while (!ok);
+  const pts = [[t0, 0]]; sp.forEach((s, i) => pts.push([t0 + i + 1, pts[i][1] + s]));
+  return { pts, sp, rest, t0, n };
+}
+// graficul distanță–timp, desenat în SVG
+function graphSVG(pts) {
+  const W = 640, H = 400, L = 58, Rr = 22, T = 22, B = 50, t0 = pts[0][0], t1 = pts[pts.length - 1][0], dm = Math.max(...pts.map(p => p[1]));
+  const step = dm > 400 ? 100 : dm > 200 ? 50 : dm > 100 ? 20 : 10, ym = Math.ceil(dm / step) * step || step;
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - Rr), Y = d => H - B - d / ym * (H - T - B);
+  let s = `<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafic distanță–timp: ${pts.map((p, i) => LET[i] + ' (' + p[0] + ' h, ' + p[1] + ' km)').join(', ')}" font-family="system-ui,sans-serif">`;
+  for (let d = 0; d <= ym; d += step) s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(d)}" y2="${Y(d)}" stroke="#dfe5f2"/><text x="${L - 8}" y="${Y(d) + 4}" text-anchor="end" font-size="12" fill="#1f2a5a">${d}</text>`;
+  for (let t = t0; t <= t1; t++) s += `<line y1="${T}" y2="${H - B}" x1="${X(t)}" x2="${X(t)}" stroke="#dfe5f2"/><text x="${X(t)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="#1f2a5a">${t}</text>`;
+  s += `<line x1="${L}" y1="${H - B}" x2="${W - Rr + 6}" y2="${H - B}" stroke="#1f2a5a" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T - 6}" stroke="#1f2a5a" stroke-width="2"/>`;
+  s += `<text x="${W - Rr}" y="${H - 8}" text-anchor="end" font-size="13" font-weight="700" fill="#1f2a5a">t (h)</text><text x="${L + 6}" y="${T + 2}" font-size="13" font-weight="700" fill="#1f2a5a">d (km)</text>`;
+  s += `<polyline points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="none" stroke="#2358b8" stroke-width="3.5" stroke-linejoin="round"/>`;
+  pts.forEach((p, i) => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#e0483e"/><text x="${X(p[0]) + 7}" y="${Y(p[1]) - 9}" font-size="14" font-weight="700" fill="#1f2a5a">${LET[i]}</text>`; });
+  return s + '</svg>';
+}
+const TRAIN1 = [[14, 0], [15, 70], [16, 140], [17, 210], [18, 280], [19, 350]];
+const TRAIN2 = [[14, 0], [15, 70], [16, 140], [17, 210], [18, 210], [19, 280], [20, 350]];
+function tabelGraf(pts) {
+  let r = '', best = -1, bi = 0, rest = [];
+  for (let i = 0; i < pts.length - 1; i++) { const dd = pts[i + 1][1] - pts[i][1], dt = pts[i + 1][0] - pts[i][0], v = dd / dt; if (v > best) { best = v; bi = i; } if (!dd) rest.push(i);
+    r += `<tr><td>${LET[i]}${LET[i + 1]}</td><td>${pts[i][0]} – ${pts[i + 1][0]} h</td><td>${fmt(dd)} km</td><td>${v ? '<b>' + fmt(v) + ' km/h</b>' : '<b>0 km/h</b> – stă pe loc'}</td></tr>`; }
+  return `<div class="tw"><table><tr><th>Porțiunea</th><th>Intervalul</th><th>Distanța parcursă</th><th>Viteza</th></tr>${r}</table></div>` +
+    `<p>${rest.length ? 'Mobilul <b>stă pe loc</b> pe porțiunea ' + rest.map(i => LET[i] + LET[i + 1]).join(', ') + ' (graficul este orizontal). ' : 'Graficul este o dreaptă înclinată: viteza este <b>constantă</b> (mișcare rectilinie uniformă). '}Viteza cea mai mare: <b>${fmt(best)} km/h</b>, pe porțiunea ${LET[bi]}${LET[bi + 1]}.</p>`;
+}
+function demo(n) {
+  const pts = n === 1 ? TRAIN1 : TRAIN2;
+  $('#gDemo').innerHTML = graphSVG(pts); $('#gTab').innerHTML = tabelGraf(pts);
+  $('#gEx1').className = 'btn' + (n === 1 ? '' : ' sec'); $('#gEx2').className = 'btn' + (n === 2 ? '' : ' sec');
+}
+$('#gEx1').onclick = () => demo(1); $('#gEx2').onclick = () => demo(2); demo(1);
+
+const B_GRA = () => {
+  const out = [], cu = (q, g) => Object.assign(q, { graf: g.pts, gen: 'grafic' });
+  for (let k = 0; k < 3; k++) {
+    const g = genGraf(), seg = i => `între orele ${g.pts[i][0]} și ${g.pts[i + 1][0]}`, nm = i => `porțiunea ${LET[i]}${LET[i + 1]}`;
+    const ids = [...Array(g.n).keys()], nz = ids.filter(i => g.sp[i] > 0), imax = g.sp.indexOf(Math.max(...g.sp));
+    const qs = [
+      M('Între ce ore stă mobilul <b>pe loc</b> (în repaus)?', seg(g.rest), pick(ids.filter(i => i !== g.rest), 3).map(seg), `Pe ${nm(g.rest)} graficul este orizontal: distanța nu se schimbă, deci mobilul este în repaus.`),
+      M('Pe care porțiune se mișcă mobilul <b>cel mai repede</b>?', nm(imax), pick(nz.filter(i => i !== imax), 3).map(nm), `Graficul este cel mai abrupt pe ${nm(imax)}, deci viteza este cea mai mare: ${g.sp[imax]} km/h.`),
+      (i => F(`Care este viteza mobilului ${seg(i)}?`, g.sp[i], 'km/h', `v = d : Δt = ${g.sp[i]} km : 1 h.`))(one(nz)),
+      (i => F(`Ce distanță a parcurs mobilul de la plecare până la ora <b>${g.pts[i][0]}</b>?`, g.pts[i][1], 'km', `Se citește pe axa verticală, în dreptul orei ${g.pts[i][0]}.`))(rnd(2, g.n)),
+      (([a, b]) => F(`Ce distanță a parcurs mobilul între orele <b>${g.pts[a][0]}</b> și <b>${g.pts[b][0]}</b>?`, g.pts[b][1] - g.pts[a][1], 'km', `d = ${g.pts[b][1]} − ${g.pts[a][1]}.`))(((a, b) => [a, a + b])(rnd(0, g.n - 3), rnd(2, 3))),
+      F('Care este viteza medie pe <b>tot drumul</b>, rotunjită la o zecimală?', g.pts[g.n][1] / g.n, 'km/h', `v = d : Δt = ${g.pts[g.n][1]} km : ${g.n} h ≈ ${fmt(R(g.pts[g.n][1] / g.n, 1))} km/h.`, { tol: 0.051, show: R(g.pts[g.n][1] / g.n, 1) }),
+      (i => TF(`Pe ${nm(i)} mobilul stă pe loc.`, g.sp[i] === 0, g.sp[i] ? `Pe ${nm(i)} graficul urcă: mobilul se mișcă cu ${g.sp[i]} km/h.` : `Pe ${nm(i)} graficul este orizontal.`))(one([g.rest, one(nz)])),
+    ];
+    out.push(...pick(qs, 5).map(q => cu(q, g)));
+  }
+  return out;
+};
+
+/* ================= BĂNCI ================= */
+/*@banci*/
+const mk = f => () => uniq(f());
+const BANKS = [
+  { id: 'fizica', name: 'Cap. I · Ce este fizica', make: mk(B_FIZ) },
+  { id: 'corpuri', name: 'Cap. I · Corpuri și proprietăți fizice', make: mk(B_COR) },
+  { id: 'marimi', name: 'Cap. I · Mărimi fizice și unități', make: mk(B_MAR) },
+  { id: 'lungime', name: 'Cap. I · Lungime și erori de măsurare', make: mk(B_LUN) },
+  { id: 'arii', name: 'Cap. I · Aria', make: mk(B_ARI) },
+  { id: 'volume', name: 'Cap. I · Volumul', make: mk(B_VOL) },
+  { id: 'timp', name: 'Cap. I · Timpul', make: mk(B_TIM) },
+  { id: 'mecanice', name: 'Cap. 2 · Mișcare, repaus, traiectorie', make: mk(B_MEC) },
+  { id: 'viteza', name: 'Cap. 2 · Viteza și mișcarea rectilinie uniformă', make: mk(B_VIT) },
+  { id: 'transf', name: 'Cap. 2 · Transformarea vitezelor', make: mk(B_TRA) },
+  { id: 'grafice', name: 'Cap. 2 · Citirea graficelor', make: mk(B_GRA) },
+  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(b => b.make()) },
+];
+
+/* ================= EXERSEZ ================= */
+$('#pBank').innerHTML = BANKS.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+const tpl = s => { const t = document.createElement('template'); t.innerHTML = s; return t.content; };
+const EX = {
+  rich: tpl,
+  figura: q => { if (!q.graf) return null; const d = document.createElement('div'); d.innerHTML = graphSVG(q.graf); return d; },
+  acelasiRaspuns: (w, c, q) => q.num ? Math.abs(num(w) - q.val) <= (q.tol != null ? q.tol : 1e-6 * Math.max(1, Math.abs(q.val))) : Exercitii.norm(c) === Exercitii.norm(w),
+};
+function coada(id, pQ) { return pQ.length ? pQ : shuffle(BANKS.find(b => b.id === id).make()); }
+let pQueue = [], pOk = 0, pTot = 0;
+function pNext() {
+  pQueue = coada($('#pBank').value, pQueue);
+  const go = document.createElement('button'); go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = pNext;
+  const noduri = Exercitii.intrebare(pQueue.pop(), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => { pTot++; if (ok) pOk++; $('#pScore').textContent = `${pOk} / ${pTot}`; });
+  const row = document.createElement('div'); row.className = 'row'; row.append(go);
+  $('#pBox').replaceChildren(...noduri, row);
+}
+$('#pBank').onchange = () => { pQueue = []; pOk = 0; pTot = 0; $('#pScore').textContent = '0 / 0'; pNext(); };
+pNext();
+
+/* ================= GRAFICE: citește graficul ================= */
+let gQ = [], gOk = 0, gTot = 0;
+function gNext() {
+  gQ = coada('grafice', gQ);
+  const go = document.createElement('button'); go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = gNext;
+  const noduri = Exercitii.intrebare(gQ.pop(), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => { gTot++; if (ok) gOk++; $('#gScore').textContent = `${gOk} / ${gTot}`; });
+  const row = document.createElement('div'); row.className = 'row'; row.append(go);
+  $('#gBox').replaceChildren(...noduri, row);
+}
+$('#gNew').onclick = () => { gQ = []; gNext(); };
+gNext();
+
+/* ================= RECOMPENSE ================= */
+if (window.Recompense) Recompense.start({
+  cheie: 'fizica-xp',
+  loc: p => document.querySelector('header').append(p),
+  insigne: [
+    { id: 'fizician', ic: '⚛️', nume: 'Fizician', desc: '3 teste cu nota peste 9', numara: ev => ev.tip === 'final' && ev.mod === 'test' && ev.nota >= 9, prag: 3 },
+    { id: 'grafice', ic: '📈', nume: 'Cititor de grafice', desc: '10 răspunsuri corecte la grafice', numara: ev => ev.tip === 'raspuns' && ev.ok && ev.q && ev.q.gen === 'grafic', prag: 10 },
+  ],
+});
+
+/* ================= TEST ================= */
+const TEST_PER = { fizica: 2, corpuri: 2, marimi: 2, lungime: 3, arii: 3, volume: 2, timp: 2, mecanice: 2, viteza: 3, transf: 3, grafice: 4 };
+$('#tGo').onclick = () => {
+  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(BANKS.find(b => b.id === id).make(), n)));
+  $('#tStart').style.display = 'none';
+  const box = $('#tBox'); box.style.display = ''; box.replaceChildren();
+  Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', dinNou: () => $('#tGo').onclick() }, EX));
+  window.scrollTo(0, 0);
+};
+
+/* ================= NAVIGARE ================= */
+$$('#nav button').forEach(b => b.onclick = () => {
+  $$('#nav button').forEach(x => x.classList.toggle('active', x === b));
+  $$('main section').forEach(s => s.classList.toggle('active', s.id === b.dataset.tab));
+  window.scrollTo(0, 0);
+});
+const syncNav = () => { const st = document.documentElement.style; st.setProperty('--navh', $('#nav').offsetHeight + 'px'); st.setProperty('--caph', $('#bgCap').offsetHeight + 'px'); };
+syncNav(); if (window.ResizeObserver) { const ro = new ResizeObserver(syncNav); ro.observe($('#nav')); ro.observe($('#bgCap')); }
+const rmq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const aplicaRM = () => document.documentElement.classList.toggle('rm', rmq.matches);
+aplicaRM(); rmq.addEventListener && rmq.addEventListener('change', aplicaRM);
+document.documentElement.style.setProperty('--bgfade', BG_FADE_MS + 'ms');
+
+/* ================= ROBOTELUL ================= */
+if (window.Robotel) (function () {
+  const G = [
+    ['fizică', 'teorie', '1. Ce este fizica?', 'Știință a naturii care studiază fenomene ale naturii.'],
+    ['fenomen', 'teorie', '1. Ce este fizica?', 'Ceea ce se petrece în natură: cutremur, ploaie, fulger, tunet, uragan. Fenomenele fizice sunt mecanice, termice, electrice și magnetice, optice.'],
+    ['corp', 'teorie', '2. Corpuri și proprietăți fizice', 'Așa se numesc, în fizică, obiectele din jurul nostru.'],
+    ['stări de agregare', 'teorie', 'Stările de agregare', 'Solid, lichid, gaz: formele în care se pot găsi corpurile.'],
+    ['solid', 'teorie', 'Stările de agregare', 'Una dintre cele trei stări de agregare, alături de lichid și gaz.'],
+    ['lichid', 'teorie', 'Stările de agregare', 'Una dintre cele trei stări de agregare, alături de solid și gaz.'],
+    ['gaz', 'teorie', 'Stările de agregare', 'Una dintre cele trei stări de agregare, alături de solid și lichid.'],
+    ['experiment', 'teorie', 'Experimentul', 'Reproducerea fenomenului fizic cu aparate speciale, în timpul lecției, în condițiile cele mai favorabile pentru studierea lui.'],
+    ['proprietăți fizice', 'teorie', 'Proprietăți fizice', 'Formă, culoare, stare de agregare, miros, întindere spațială, stare de încălzire.'],
+    ['mărime fizică', 'teorie', '3. Mărimi fizice', 'O proprietate măsurabilă; fiecărei mărimi i se atribuie o unitate de măsură.'],
+    ['unitate de măsură', 'teorie', '3. Mărimi fizice', 'Ce folosim ca să exprimăm o mărime: metru, secundă, kilogram etc.'],
+    ['clasificare', 'teorie', 'Clasificare și ordonare', 'Împărțirea corpurilor în grupe, după un criteriu.'],
+    ['ordonare', 'teorie', 'Clasificare și ordonare', 'Aranjarea corpurilor în ordine crescătoare sau descrescătoare, după un criteriu.'],
+    ['etalon', 'teorie', '4. Măsurarea lungimii', 'Obiect ales ca unitate pentru măsurarea unei lungimi (de exemplu pixul).'],
+    ['lungime', 'teorie', '4. Măsurarea lungimii', 'Se măsoară în metri (m). Multipli: km, hm, dam; submultipli: dm, cm, mm.'],
+    ['eroare', 'teorie', '5. Erori de măsurare', 'Diferența dintre valoarea medie și o măsurătoare: Δl = l̄ − l.'],
+    ['valoare medie', 'teorie', '5. Erori de măsurare', 'Media aritmetică a măsurătorilor: suma lor împărțită la numărul lor.'],
+    ['arie', 'teorie', '6. Aria', 'Mărimea unei suprafețe; se măsoară în m². Pătrat l², dreptunghi L · l, triunghi (B · h) : 2.'],
+    ['ar', 'teorie', 'Multipli și submultipli ai m²', '1 ar = 100 m².'],
+    ['hectar', 'teorie', 'Multipli și submultipli ai m²', '1 ha = 10 000 m².'],
+    ['volum', 'teorie', '7. Volumul', 'Întinderea unui corp în spațiu; se măsoară în m³. 1 l = 1 dm³.'],
+    ['litru', 'teorie', '7. Volumul', '1 l = 1 dm³ = 0,001 m³.'],
+    ['timp', 'teorie', '8. Timpul', 'Se măsoară în secunde (s). Durata este Δt = t_f − t_i.'],
+    ['durată', 'teorie', '8. Timpul', 'Intervalul de timp dintre începutul și sfârșitul unei întâmplări: Δt = t_f − t_i.'],
+    ['mobil', 'teorie', '9. Corp, mobil, reper', 'Model fizic asociat unui corp, pentru care contează doar poziția la un moment de timp.'],
+    ['reper', 'teorie', '9. Corp, mobil, reper', 'Punctul față de care se află poziția unui corp.'],
+    ['sistem de referință', 'teorie', '9. Corp, mobil, reper', 'Reperul împreună cu ce e nevoie pentru a afla cât mai exact poziția corpului.'],
+    ['mișcare', 'teorie', '10. Mișcare, repaus și traiectorie', 'Poziția corpului se schimbă față de reper. Mișcarea este relativă.'],
+    ['repaus', 'teorie', '10. Mișcare, repaus și traiectorie', 'Poziția corpului nu se schimbă față de reper. Repausul este relativ.'],
+    ['traiectorie', 'teorie', '10. Mișcare, repaus și traiectorie', 'Drumul parcurs de un mobil: rectilinie, curbilinie sau circulară.'],
+    ['distanță', 'teorie', '11. Viteza medie', 'Drumul parcurs de mobil; în formula vitezei se notează d.'],
+    ['viteză', 'teorie', '11. Viteza medie', 'v = d : Δt. Se măsoară în m/s (sau km/h).'],
+    ['viteza medie', 'teorie', '11. Viteza medie', 'Raportul dintre distanța totală parcursă și durata deplasării: v = d : Δt.'],
+    ['mișcare rectilinie uniformă', 'teorie', '13. Mișcarea rectilinie uniformă', 'Mișcare în linie dreaptă cu viteză constantă: distanțe egale în timpi egali. d = v · t.'],
+    ['grafic', 'grafice', 'Graficul distanță–timp', 'Arată cum se schimbă distanța în timp. Abrupt = viteză mare; orizontal = repaus.'],
+  ];
+  const FAQ = [
+    [/teorie|invat|citesc/, 'teorie', 'Deschide fila „📖 Teorie” — lecțiile sunt în ordinea din caiet, cu poza paginii alături.'],
+    [/grafic|abrupt|repaus|sta pe loc/, 'grafice', 'În fila „📈 Grafice” vezi graficele din caiet și exersezi citirea lor.'],
+    [/exersez|antrenez|intreb(ari)?/, 'exersez', 'Mergi la fila „✏️ Exersează”: alegi un capitol și primești întrebări, una câte una.'],
+    [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 28 de întrebări amestecate, cu notă la final.'],
+    [/(km\/h|m\/s|transform)/, 'teorie', '1 m/s = 3,6 km/h. Din km/h în m/s împarți la 3,6; din m/s în km/h înmulțești cu 3,6.'],
+  ];
+  Robotel.init({
+    glosar: G, faq: FAQ,
+    sinonime: [['rapiditate', 'viteza'], ['drum', 'distanta'], ['masurare', 'masura'], ['suprafata', 'arie'], ['capacitate', 'volum'], ['stare solida', 'solid']],
+    sugestii: () => {
+      const tab = ((document.querySelector('#nav button.active') || {}).dataset || {}).tab;
+      return ({ teorie: ['Ce este un mobil?', 'Cum calculez viteza?', 'Ce este experimentul?', 'Ce este traiectoria?'], grafice: ['Ce înseamnă grafic abrupt?', 'Când stă mobilul pe loc?', 'Cum calculez viteza din grafic?'] })[tab] || ['Cum fac testul?', 'Ce este viteza medie?', 'Cum transform km/h în m/s?'];
+    },
+    salut: 'Salut! Întreabă-mă ceva din lecțiile din caiet. Răspund din notițe și te duc la locul răspunsului.',
+    deschide: tab => document.querySelector(`#nav [data-tab="${tab}"]`).click(),
+    zona: 'main section.active',
+    cunostinte: () => {
+      const TABS = { teorie: 'Teorie', grafice: 'Grafice' }, out = [];
+      const txt = (el, drop) => { const c = el.cloneNode(true); if (drop) c.querySelectorAll(drop).forEach(x => x.remove()); c.querySelectorAll('td,th,p,li,div,h3,br,tr').forEach(x => x.append(' ')); return c.textContent.replace(/\s+/g, ' ').trim(); };
+      for (const tab in TABS) document.querySelectorAll(`#${tab} .card`).forEach(card => {
+        const h2 = card.querySelector('h2'); if (!h2) return; const t2 = txt(h2);
+        out.push({ tab, kind: TABS[tab], term: t2, text: txt(card, 'h2'), el: card });
+        card.querySelectorAll('h3').forEach(h3 => { let tx = '', n = h3.nextElementSibling; while (n && !/^H[23]$/.test(n.tagName)) { tx += ' ' + txt(n); n = n.nextElementSibling; }
+          out.push({ tab, kind: TABS[tab] + ' · ' + t2, term: txt(h3), text: tx.trim(), el: h3, sub: true }); });
+      });
+      return out;
+    },
+    placeholder: 'Scrie o întrebare (ex: ce este viteza medie?)',
+    negasit: 'Nu am găsit exact asta. Încearcă un singur termen, de exemplu „viteză”, „arie” sau „traiectorie”.',
+  });
+})();
+</script>
+<script>
+/* ================= FUNDAL: descoperiri din fizică (desene originale) ================= */
+// personaj desenat simplu; (x, y) = locul tălpilor, s = mărimea
+function P(x, y, s, o = {}) {
+  const skin = o.skin || '#f6cfa8', cl = o.cloth || '#2f6fd6', hair = o.hair || '#6b4a2e', st = o.style || 'plain';
+  const ar = o.arm === 'up' ? `<path d="M30 -125 L70 -190" stroke="${cl}" stroke-width="16" stroke-linecap="round"/><circle cx="72" cy="-194" r="9" fill="${skin}"/>` : `<path d="M30 -125 L52 -80" stroke="${cl}" stroke-width="16" stroke-linecap="round"/>`;
+  let h = '';
+  if (st === 'wild') h = `<g fill="#f4f4f4"><circle cx="-34" cy="-186" r="20"/><circle cx="-18" cy="-206" r="22"/><circle cx="8" cy="-212" r="22"/><circle cx="32" cy="-200" r="20"/><circle cx="38" cy="-176" r="16"/><circle cx="-40" cy="-162" r="14"/></g>`;
+  else if (st === 'wig') h = `<g fill="#d9d9d9"><circle cx="-34" cy="-170" r="18"/><circle cx="-38" cy="-146" r="16"/><circle cx="34" cy="-170" r="18"/><circle cx="38" cy="-146" r="16"/><path d="M-34 -176 Q0 -222 34 -176 Q0 -192 -34 -176Z"/></g>`;
+  else if (st === 'bun') h = `<g fill="${hair}"><path d="M-32 -168 Q0 -214 32 -168 Q0 -186 -32 -168Z"/><circle cx="0" cy="-208" r="14"/></g>`;
+  else if (st === 'bald') h = `<g fill="${hair}"><path d="M-33 -166 Q-38 -176 -30 -184 L-30 -166Z"/><path d="M33 -166 Q38 -176 30 -184 L30 -166Z"/></g>`;
+  else if (st === 'cap') h = `<g fill="#c8322a"><path d="M-33 -176 Q0 -218 33 -176Z"/><rect x="-6" y="-182" width="48" height="9" rx="4"/></g>`;
+  else h = `<path d="M-33 -172 Q0 -214 33 -172 Q0 -188 -33 -172Z" fill="${hair}"/>`;
+  const beard = o.beard ? `<path d="M-26 -160 Q0 -108 26 -160 Q0 -140 -26 -160Z" fill="${o.beard}"/>` : '';
+  const stache = o.stache ? `<path d="M-14 -156 Q0 -166 14 -156 Q0 -150 -14 -156Z" fill="${o.stache}"/>` : '';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 L-14 -60 M14 0 L14 -60" stroke="#3a3a55" stroke-width="16" stroke-linecap="round"/>
+    <rect x="-34" y="-140" width="68" height="84" rx="22" fill="${cl}"/><path d="M-30 -125 L-52 -80" stroke="${cl}" stroke-width="16" stroke-linecap="round"/>${ar}
+    <circle cx="0" cy="-168" r="33" fill="${skin}"/>${h}<circle cx="-12" cy="-172" r="4" fill="#222"/><circle cx="12" cy="-172" r="4" fill="#222"/>
+    <path d="M-12 -156 Q0 -146 12 -156" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>${stache}${beard}</g>`;
+}
+const SKY = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1600" height="900" fill="url(#${id})"/>`;
+const GROUND = (c1, c2) => `<path d="M0 720 Q400 690 800 715 T1600 705V900H0Z" fill="${c1}"/><path d="M0 800 Q500 770 1000 800 T1600 790V900H0Z" fill="${c2}"/>`;
+const CLOUD = (x, y, k = 1) => `<g fill="#fff" opacity=".85" transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="-34" cy="-14" rx="34" ry="24"/><ellipse cx="22" cy="-22" rx="40" ry="28"/></g>`;
+const STARS = (n, seed) => Array.from({ length: n }, (_, i) => `<circle class="bk" cx="${(i * 197 + seed * 53) % 1560 + 20}" cy="${(i * 89 + seed * 31) % 380 + 20}" r="${2 + i % 3}" fill="#fff" style="animation-delay:${(i % 5) * .4}s"/>`).join('');
+
+const SCENE = {
+  arhimede: () => SKY('s1', '#9fd8f2', '#f5ecd2') + CLOUD(300, 160) + CLOUD(1300, 120, 1.3) + GROUND('#e8d9a8', '#d8c58c') +
+    // coloane grecești
+    `<g fill="#f2ead6" stroke="#d6c9a6" stroke-width="3"><rect x="150" y="360" width="70" height="360"/><rect x="130" y="340" width="110" height="26"/><rect x="1380" y="360" width="70" height="360"/><rect x="1360" y="340" width="110" height="26"/></g>` +
+    // cadă cu apă
+    `<g><rect x="640" y="560" width="320" height="130" rx="40" fill="#f4f4f7" stroke="#b7bccd" stroke-width="5"/><rect x="620" y="548" width="360" height="26" rx="13" fill="#fff" stroke="#b7bccd" stroke-width="5"/>
+    <path d="M668 590 Q720 576 780 590 T900 590 T940 590 V650 Q800 676 668 650Z" fill="#59b6e6" opacity=".9"/>
+    <circle cx="800" cy="552" r="34" fill="#f6cfa8"/><path d="M768 540 Q800 500 832 540 Q800 524 768 540Z" fill="#6b4a2e"/><circle cx="788" cy="550" r="4" fill="#222"/><circle cx="812" cy="550" r="4" fill="#222"/><ellipse cx="800" cy="566" rx="9" ry="7" fill="#7a3b2e"/>
+    <path d="M744 590 L700 540" stroke="#f6cfa8" stroke-width="14" stroke-linecap="round"/><path d="M856 590 L900 540" stroke="#f6cfa8" stroke-width="14" stroke-linecap="round"/></g>
+    <text x="800" y="470" text-anchor="middle" font-size="64" font-weight="800" fill="#e0483e" class="bk" font-family="system-ui,sans-serif">!</text>` +
+    `<g fill="#59b6e6" opacity=".9"><circle class="fa" cx="690" cy="500" r="9"/><circle class="fa" cx="918" cy="480" r="8" style="animation-delay:1s"/><circle class="fa" cx="760" cy="470" r="7" style="animation-delay:2s"/></g>` +
+    // coroană plutitoare
+    `<g class="fl"><path d="M1130 610 l16 -40 l24 26 l24 -34 l24 34 l24 -26 l16 40Z" fill="#f2c230" stroke="#c49a1c" stroke-width="3"/></g><path d="M1100 660 Q1180 640 1260 660" stroke="#59b6e6" stroke-width="8" fill="none"/>`,
+  galileo: () => SKY('s2', '#cfe3f7', '#fbf1da') + `<g fill="#efe6d2" stroke="#cdbf9f" stroke-width="4"><rect x="120" y="260" width="140" height="520"/><rect x="1340" y="260" width="140" height="520"/></g>
+    <path d="M200 270 Q800 -60 1400 270" stroke="#cdbf9f" stroke-width="30" fill="none"/><path d="M320 300 Q800 20 1280 300" stroke="#d9cdb0" stroke-width="16" fill="none"/>` + GROUND('#d5c9aa', '#c2b48f') +
+    `<line x1="800" y1="130" x2="800" y2="130" stroke="#555"/><g class="sw" style="transform-origin:800px 120px"><line x1="800" y1="120" x2="800" y2="470" stroke="#6a5a45" stroke-width="5"/><circle cx="800" cy="490" r="34" fill="#e0a93a" stroke="#b9831c" stroke-width="5"/><circle cx="788" cy="480" r="9" fill="#fff" opacity=".7"/></g><circle cx="800" cy="118" r="10" fill="#6a5a45"/>` +
+    P(1060, 735, 1.15, { cloth: '#8a3b2e', style: 'bald', hair: '#b9b9b9', beard: '#cfcfcf', arm: 'up' }) + P(520, 735, .9, { cloth: '#2e9a5a', style: 'plain' }),
+  newton: () => SKY('s3', '#a9d7f2', '#e9f6dc') + CLOUD(260, 150) + CLOUD(1330, 200, 1.2) + GROUND('#5faa56', '#3f8a46') +
+    `<rect x="760" y="360" width="76" height="360" rx="14" fill="#7a5230"/><g fill="#3f9a48"><circle cx="800" cy="300" r="130"/><circle cx="690" cy="360" r="90"/><circle cx="920" cy="360" r="95"/><circle cx="800" cy="220" r="85"/></g>
+    <g fill="#e0483e"><circle cx="720" cy="300" r="14"/><circle cx="880" cy="270" r="14"/><circle cx="820" cy="380" r="14"/></g><g class="fa"><circle cx="860" cy="420" r="16" fill="#e0483e"/><path d="M860 404 q6 -14 14 -16" stroke="#3b6a2e" stroke-width="4" fill="none"/></g>` +
+    P(640, 760, 1.1, { cloth: '#6b3f8a', style: 'wig', arm: 'up' }) + `<g fill="#fff"><rect x="1160" y="640" width="150" height="14" rx="7" fill="#7a5230"/></g><g><circle cx="1400" cy="150" r="42" fill="#f2c230"/><circle cx="1230" cy="110" r="16" fill="#b9c9e8"/><circle cx="1500" cy="260" r="10" fill="#e07a5f"/></g>`,
+  torricelli: () => SKY('s4', '#d9e8f5', '#f7f0df') + `<rect x="0" y="560" width="1600" height="30" fill="#c9a876"/><rect x="0" y="590" width="1600" height="310" fill="#e6d2a8"/>
+    <rect x="1280" y="300" width="200" height="260" rx="8" fill="#a8764a"/><g fill="#d9a066"><rect x="1295" y="320" width="170" height="10"/><rect x="1295" y="400" width="170" height="10"/></g><g fill="#59b6e6" opacity=".8"><rect x="1320" y="338" width="30" height="62" rx="6"/><rect x="1370" y="350" width="30" height="50" rx="6"/></g>` +
+    // vas cu mercur + tub
+    `<path d="M610 520 H990 Q990 590 800 600 Q610 590 610 520Z" fill="#dfe3ec" stroke="#8892a8" stroke-width="5"/><path d="M640 548 H960 Q955 584 800 592 Q645 584 640 548Z" fill="#aab4c6"/>
+    <rect x="770" y="140" width="60" height="440" rx="30" fill="#e8f3fb" stroke="#8892a8" stroke-width="5" opacity=".95"/><rect x="778" y="290" width="44" height="290" rx="20" fill="#aab4c6"/>
+    <g stroke="#6b7394" stroke-width="3"><line x1="835" y1="290" x2="870" y2="290"/><line x1="835" y1="340" x2="858" y2="340"/><line x1="835" y1="390" x2="858" y2="390"/><line x1="835" y1="440" x2="858" y2="440"/><line x1="835" y1="490" x2="858" y2="490"/></g>
+    <text x="885" y="296" font-size="26" font-weight="700" fill="#1f2a5a" font-family="system-ui,sans-serif">76 cm</text><text x="800" y="228" text-anchor="middle" font-size="22" fill="#6b7394" font-family="system-ui,sans-serif">vid</text>
+    <g class="bk" stroke="#2f6fd6" stroke-width="7" fill="#2f6fd6" stroke-linecap="round"><path d="M700 440 V500 M690 490 l10 14 l10 -14"/><path d="M900 440 V500 M890 490 l10 14 l10 -14"/><path d="M640 440 V500 M630 490 l10 14 l10 -14"/><path d="M960 440 V500 M950 490 l10 14 l10 -14"/></g>` +
+    P(470, 760, 1.15, { cloth: '#7a2e5a', style: 'plain', hair: '#4a3020', stache: '#4a3020', arm: 'up' }),
+  volta: () => SKY('s5', '#f5e1c0', '#e9d6f0') + STARS(0, 0) + GROUND('#cdb48c', '#b99d74') + `<g fill="#6a5a45"><rect x="150" y="320" width="14" height="400"/><rect x="1440" y="320" width="14" height="400"/></g>` +
+    // pila
+    `<g>${[0, 1, 2, 3, 4, 5].map(i => { const y = 640 - i * 62; return `<rect x="700" y="${y}" width="200" height="22" rx="6" fill="#9aa4b5"/><rect x="706" y="${y - 20}" width="188" height="20" rx="4" fill="#6ec6e8"/><rect x="700" y="${y - 38}" width="200" height="18" rx="6" fill="#d9822b"/>`; }).join('')}</g>` +
+    `<path d="M700 640 Q560 640 540 520 Q530 400 640 380" stroke="#6a4a2a" stroke-width="7" fill="none"/><path d="M900 270 Q1040 250 1060 380 Q1070 520 960 560" stroke="#6a4a2a" stroke-width="7" fill="none"/>
+    <g class="bk" fill="#ffe14d" stroke="#f2a900" stroke-width="3"><path d="M640 380 l-10 -34 l22 12 l12 -30 l8 36 l26 -10 l-30 28Z"/><path d="M960 562 l12 -30 l16 20 l18 -24 l4 34Z" /></g>` +
+    P(1130, 750, 1.15, { cloth: '#2b3d7a', style: 'plain', hair: '#5a3a24', arm: 'up' }) + P(440, 750, .9, { cloth: '#2e9a5a', style: 'bun', hair: '#8a4b2e' }),
+  faraday: () => SKY('s6', '#d3dffa', '#f6efe0') + GROUND('#bba886', '#a69372') + `<rect x="0" y="480" width="1600" height="30" fill="#8a6a45"/><rect x="0" y="510" width="1600" height="390" fill="#c9a778"/>
+    <g fill="none" stroke="#d9822b" stroke-width="9" stroke-linecap="round">${Array.from({ length: 9 }, (_, i) => `<ellipse cx="${680 + i * 30}" cy="430" rx="38" ry="64"/>`).join('')}</g>
+    <g class="fl" style="animation-duration:1.8s"><rect x="520" y="400" width="130" height="54" rx="8" fill="#e0483e"/><rect x="520" y="400" width="65" height="54" rx="8" fill="#2f6fd6"/><text x="552" y="436" font-size="26" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">N</text><text x="618" y="436" font-size="26" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">S</text></g>
+    <path d="M680 494 Q760 560 960 494 Q1060 440 1120 380" stroke="#6a4a2a" stroke-width="6" fill="none"/><path d="M944 430 Q930 500 1000 520" stroke="#6a4a2a" stroke-width="6" fill="none"/>
+    <circle cx="1130" cy="370" r="74" fill="#fff" stroke="#8892a8" stroke-width="7"/><g stroke="#8892a8" stroke-width="3"><line x1="1130" y1="306" x2="1130" y2="324"/><line x1="1070" y1="370" x2="1088" y2="370"/><line x1="1172" y1="370" x2="1190" y2="370"/></g>
+    <g class="nd" style="transform-origin:1130px 400px"><line x1="1130" y1="400" x2="1130" y2="324" stroke="#e0483e" stroke-width="6" stroke-linecap="round"/></g><circle cx="1130" cy="400" r="9" fill="#1f2a5a"/>
+    <g class="bk" fill="#ffe14d" stroke="#f2a900" stroke-width="2"><path d="M800 330 l-8 -26 l18 10 l10 -24 l6 30 l22 -8 l-24 22Z"/></g>` +
+    P(380, 760, 1.15, { cloth: '#3a4a7a', style: 'plain', hair: '#cfcfcf', arm: 'up' }) + P(1380, 760, .85, { cloth: '#c8322a', style: 'bun', hair: '#4a3020' }),
+  edison: () => SKY('s7', '#2b3d7a', '#7a6aa8') + STARS(26, 3) + GROUND('#4a3d6a', '#392f55') +
+    `<g class="bk" style="animation-duration:1.8s"><circle cx="800" cy="360" r="230" fill="#ffe98a" opacity=".28"/><circle cx="800" cy="360" r="160" fill="#ffe98a" opacity=".35"/></g>
+    <path d="M730 380 Q720 250 800 210 Q880 250 870 380 Q866 430 836 456 H764 Q734 430 730 380Z" fill="#fff6c8" stroke="#e8d27a" stroke-width="5"/><rect x="764" y="456" width="72" height="62" rx="10" fill="#9aa4b5"/><rect x="772" y="518" width="56" height="22" rx="8" fill="#6b7394"/>
+    <path d="M780 456 V360 Q790 320 800 360 Q810 320 820 360 V456" stroke="#d9822b" stroke-width="5" fill="none"/>
+    <g class="bk" stroke="#ffe98a" stroke-width="7" stroke-linecap="round"><line x1="800" y1="150" x2="800" y2="100"/><line x1="680" y1="210" x2="640" y2="170"/><line x1="920" y1="210" x2="960" y2="170"/><line x1="640" y1="330" x2="580" y2="320"/><line x1="960" y1="330" x2="1020" y2="320"/></g>` +
+    `<g fill="#6a4a3a"><rect x="1180" y="420" width="300" height="12"/><rect x="1180" y="540" width="300" height="12"/></g><g fill="#9bd0e8"><rect x="1210" y="360" width="34" height="60" rx="8"/><rect x="1290" y="340" width="34" height="80" rx="8"/><rect x="1370" y="370" width="34" height="50" rx="8"/></g>` +
+    P(470, 770, 1.15, { cloth: '#c9a43a', style: 'cap', hair: '#5a3a24', arm: 'up', stache: '#5a3a24' }),
+  curie: () => SKY('s8', '#1d2a5a', '#3a4a86') + STARS(30, 7) + GROUND('#2c3560', '#232b52') + `<rect x="260" y="560" width="1100" height="24" rx="8" fill="#8a6a45"/><rect x="300" y="584" width="30" height="190" fill="#6f5238"/><rect x="1290" y="584" width="30" height="190" fill="#6f5238"/>
+    <g class="bk"><circle cx="800" cy="480" r="190" fill="#6cf0a0" opacity=".16"/><circle cx="800" cy="480" r="120" fill="#6cf0a0" opacity=".22"/></g>
+    <path d="M770 400 H830 V450 L880 540 Q890 560 868 560 H732 Q710 560 720 540 L770 450Z" fill="#c9f7dc" stroke="#6cf0a0" stroke-width="5"/><path d="M742 520 H858 L880 556 H720Z" fill="#6cf0a0" class="bk"/><rect x="765" y="384" width="70" height="20" rx="6" fill="#9aa4b5"/>
+    <g class="bk" fill="#b7ffd2"><circle cx="760" cy="360" r="6"/><circle cx="850" cy="340" r="5"/><circle cx="800" cy="320" r="7"/><circle cx="900" cy="410" r="5"/><circle cx="700" cy="420" r="5"/></g>` +
+    P(1060, 570, 1.1, { cloth: '#f2f2f6', style: 'bun', hair: '#5a3a24', arm: 'up' }) + P(540, 570, .95, { cloth: '#6a7ab0', style: 'plain', hair: '#3a2a20', stache: '#3a2a20' }) +
+    `<g fill="#6cf0a0" opacity=".9"><rect x="1230" y="500" width="26" height="60" rx="8"/><rect x="380" y="510" width="26" height="50" rx="8"/></g>`,
+  einstein: () => SKY('s9', '#241d5a', '#5a4a9a') + STARS(40, 11) + GROUND('#3a3270', '#2e2860') +
+    `<rect x="480" y="260" width="360" height="250" rx="12" fill="#1f4a3f" stroke="#8a6a45" stroke-width="10"/><text x="660" y="400" text-anchor="middle" font-size="90" font-weight="700" fill="#fff" font-family="Georgia,serif">E = mc²</text>
+    <path d="M520 300 H600 M520 310 H560" stroke="#fff" stroke-width="5" opacity=".6"/>` +
+    // ceas
+    `<circle cx="1200" cy="360" r="110" fill="#fff" stroke="#6b7394" stroke-width="10"/><g stroke="#1f2a5a" stroke-width="5" stroke-linecap="round"><line x1="1200" y1="262" x2="1200" y2="282"/><line x1="1200" y1="438" x2="1200" y2="458"/><line x1="1102" y1="360" x2="1122" y2="360"/><line x1="1278" y1="360" x2="1298" y2="360"/></g>
+    <g class="nd" style="transform-origin:1200px 360px;animation-duration:6s"><line x1="1200" y1="360" x2="1200" y2="290" stroke="#e0483e" stroke-width="7" stroke-linecap="round"/></g><circle cx="1200" cy="360" r="8" fill="#1f2a5a"/>` +
+    // fascicul de lumină
+    `<g class="bk" stroke="#ffe14d" stroke-width="10" stroke-linecap="round"><line x1="60" y1="640" x2="460" y2="560"/><line x1="60" y1="680" x2="460" y2="600" opacity=".6"/></g>` +
+    P(980, 770, 1.2, { cloth: '#8a6a45', style: 'wild', arm: 'up', stache: '#e8e8e8' }),
+  rontgen: () => SKY('s10', '#1f2a4a', '#3a4a7a') + STARS(16, 5) + GROUND('#2b3558', '#222a48') +
+    // tub cu raze
+    `<g><ellipse cx="520" cy="420" rx="110" ry="80" fill="#cfe9f5" stroke="#8ab0c4" stroke-width="6" opacity=".9"/><rect x="420" y="408" width="14" height="24" fill="#6b7394"/><rect x="606" y="408" width="14" height="24" fill="#d9822b"/><line x1="420" y1="420" x2="360" y2="420" stroke="#6b7394" stroke-width="6"/></g>
+    <g class="bk" stroke="#9affc8" stroke-width="7" stroke-linecap="round"><line x1="640" y1="400" x2="840" y2="380"/><line x1="640" y1="420" x2="840" y2="420"/><line x1="640" y1="440" x2="840" y2="460"/></g>` +
+    // mână + ecran
+    `<rect x="860" y="270" width="320" height="300" rx="14" fill="#14301f" stroke="#8a6a45" stroke-width="8"/><g stroke="#cfffe0" stroke-width="12" stroke-linecap="round" fill="none" class="bk"><path d="M960 540 V420 M1010 540 V380 M1060 540 V370 M1110 540 V400"/><path d="M930 470 L890 400" /></g><g fill="#cfffe0" class="bk"><rect x="940" y="520" width="190" height="30" rx="10"/><circle cx="960" cy="420" r="11"/><circle cx="1010" cy="380" r="11"/><circle cx="1060" cy="370" r="11"/><circle cx="1110" cy="400" r="11"/></g>
+    <rect x="1000" y="580" width="40" height="150" fill="#6f5238"/>` +
+    P(380, 770, 1.15, { cloth: '#6a7a8a', style: 'bald', hair: '#9a8a7a', beard: '#9a8a7a', arm: 'up' }) +
+    `<g fill="#e8d7b0" opacity=".9"><rect x="1320" y="300" width="150" height="190" rx="10"/></g><text x="1395" y="410" text-anchor="middle" font-size="46" font-weight="800" fill="#6b4a2e" font-family="system-ui,sans-serif">X</text>`,
+  tesla: () => SKY('s11', '#1d2350', '#4a3a8a') + STARS(30, 2) + GROUND('#2e2a62', '#24204f') +
+    `<rect x="770" y="300" width="60" height="420" fill="#8a96a8"/><rect x="740" y="690" width="120" height="40" rx="8" fill="#6b7394"/><ellipse cx="800" cy="270" rx="90" ry="64" fill="#c8d2e6" stroke="#8892a8" stroke-width="6"/><circle cx="800" cy="260" r="54" fill="#e5ebf6"/>
+    <g class="bk" stroke="#fff6a8" stroke-width="6" fill="none" stroke-linecap="round"><path d="M880 250 l40 -30 l-14 30 l44 -20 l-20 34 l44 -6"/><path d="M720 250 l-44 -26 l16 30 l-44 -16 l24 32 l-44 -2"/><path d="M800 190 l-14 -44 l24 22 l-6 -46"/></g>` +
+    // motor
+    `<g><rect x="1100" y="560" width="260" height="170" rx="20" fill="#d9822b" stroke="#a85f14" stroke-width="5"/><circle cx="1230" cy="640" r="52" fill="#3a3a55"/><g class="rt" style="transform-origin:1230px 640px"><rect x="1224" y="590" width="12" height="100" rx="5" fill="#cfd6e8"/><rect x="1180" y="634" width="100" height="12" rx="5" fill="#cfd6e8"/></g><circle cx="1230" cy="640" r="12" fill="#e0483e"/></g>` +
+    P(470, 740, 1.2, { cloth: '#2b2b44', style: 'plain', hair: '#1f1f2a', stache: '#1f1f2a', arm: 'up' }),
+};
+
+/* ===== schimbarea imaginilor ===== */
+const bgEl = document.getElementById('bgScene'), bgCap = document.getElementById('bgCap');
+const bgSvgs = BG_LIST.map(s => { const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.setAttribute('viewBox', '0 0 1600 900'); v.setAttribute('preserveAspectRatio', 'xMidYMid slice'); v.dataset.id = s.id; v.innerHTML = SCENE[s.id](); bgEl.append(v); return v; });
+let bgCur = -1, bgQ = [];
+// ordine: întâi cele legate de mișcare și fenomene, apoi restul; după aceea amestecat, fără repetare imediată
+function bgUrmator() {
+  if (!bgQ.length) {
+    const ids = BG_LIST.map(s => s.id);
+    if (bgCur < 0) bgQ = shuffle(BG_PRIORITARE).concat(shuffle(ids.filter(i => !BG_PRIORITARE.includes(i))));
+    else { bgQ = shuffle(ids); if (BG_LIST[bgCur].id === bgQ[0]) bgQ.push(bgQ.shift()); }
+  }
+  const urmator = bgQ.shift();
+  return BG_LIST.findIndex(s => s.id === urmator);
+}
+function bgArata(n) {
+  bgSvgs.forEach((v, j) => v.classList.toggle('on', j === n)); bgCur = n;
+  bgCap.style.opacity = 0; clearTimeout(bgArata.t);
+  bgArata.t = setTimeout(() => { bgCap.textContent = BG_LIST[n].cap; bgCap.style.opacity = 1; }, document.documentElement.classList.contains('rm') ? 0 : BG_FADE_MS / 4);
+}
+function bgNext() { bgArata(bgUrmator()); }
+bgNext();
+setInterval(() => { if (!document.hidden) bgNext(); }, BG_INTERVAL_MS);
+/*@fundal*/
+</script>
+</body>
+</html>
