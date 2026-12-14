@@ -476,8 +476,9 @@
 
 </main>
 
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=8"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=1"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=10"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=1"></script>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=1"></script>
 <script>
 /* ================= CONSTANTE (fundalul) ================= */
@@ -804,7 +805,7 @@ const BANKS = [
   { id: 'viteza', name: 'Cap. 2 · Viteza și mișcarea rectilinie uniformă', make: mk(B_VIT) },
   { id: 'transf', name: 'Cap. 2 · Transformarea vitezelor', make: mk(B_TRA) },
   { id: 'grafice', name: 'Cap. 2 · Citirea graficelor', make: mk(B_GRA) },
-  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(b => b.make()) },
+  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(deLa) },
 ];
 
 /* ================= EXERSEZ ================= */
@@ -815,7 +816,9 @@ const EX = {
   figura: q => { if (!q.graf) return null; const d = document.createElement('div'); d.innerHTML = graphSVG(q.graf); return d; },
   acelasiRaspuns: (w, c, q) => q.num ? Math.abs(num(w) - q.val) <= (q.tol != null ? q.tol : 1e-6 * Math.max(1, Math.abs(q.val))) : Exercitii.norm(c) === Exercitii.norm(w),
 };
-function coada(id, pQ) { return pQ.length ? pQ : shuffle(BANKS.find(b => b.id === id).make()); }
+// întrebările poartă secțiunea (banca din care vin) pentru statistici
+function deLa(b) { return b.make().map(x => x.sec ? x : Object.assign({ sec: b.name }, x)); }
+function coada(id, pQ) { return pQ.length ? pQ : shuffle(deLa(BANKS.find(b => b.id === id))); }
 let pQueue = [], pOk = 0, pTot = 0;
 function pNext() {
   pQueue = coada($('#pBank').value, pQueue);
@@ -852,7 +855,7 @@ if (window.Recompense) Recompense.start({
 /* ================= TEST ================= */
 const TEST_PER = { fizica: 2, corpuri: 2, marimi: 2, lungime: 3, arii: 3, volume: 2, timp: 2, mecanice: 2, viteza: 3, transf: 3, grafice: 4 };
 $('#tGo').onclick = () => {
-  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(BANKS.find(b => b.id === id).make(), n)));
+  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(deLa(BANKS.find(b => b.id === id)), n)));
   $('#tStart').style.display = 'none';
   const box = $('#tBox'); box.style.display = ''; box.replaceChildren();
   Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', dinNou: () => $('#tGo').onclick() }, EX));
@@ -918,6 +921,7 @@ if (window.Robotel) (function () {
     [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 28 de întrebări amestecate, cu notă la final.'],
     [/(km\/h|m\/s|transform)/, 'teorie', '1 m/s = 3,6 km/h. Din km/h în m/s împarți la 3,6; din m/s în km/h înmulțești cu 3,6.'],
   ];
+  Statistici.start({ app: 'fizica', eticheta: 'Fizică', sectiune: q => q.sec });
   Robotel.init({
     glosar: G, faq: FAQ,
     sinonime: [['rapiditate', 'viteza'], ['drum', 'distanta'], ['masurare', 'masura'], ['suprafata', 'arie'], ['capacitate', 'volum'], ['stare solida', 'solid']],
