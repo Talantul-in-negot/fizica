@@ -265,6 +265,8 @@ test('teoria: 14 lecții, imaginile paginilor există și au text alternativ', a
   assert.equal(p.d.querySelectorAll('#teorie .card').length, 14);
   const fs = await import('node:fs'), imgs = [...p.d.querySelectorAll('#teorie img')];
   assert.ok(imgs.length >= 18);
+  // pozele nu se văd implicit: fiecare e într-un „Vezi pagina din caiet” închis
+  for (const i of imgs) { const d = i.closest('details.poze'); assert.ok(d && !d.open, 'poză vizibilă implicit: ' + i.getAttribute('src')); assert.match(d.querySelector('summary').textContent, /Vezi pagin/); }
   for (const i of imgs) {
     assert.ok(i.alt.length > 10, i.src);
     const f = path.resolve(import.meta.dirname, '..', i.getAttribute('src'));

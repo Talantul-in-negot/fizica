@@ -83,6 +83,10 @@
   th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
   th{background:#eef2fb}
   ul,ol{padding-left:22px;margin:.3em 0}
+  details.poze{margin:10px 0}
+  details.poze>summary{cursor:pointer;color:var(--blue);font-weight:600;text-decoration:underline;padding:6px 0;list-style:none}
+  details.poze>summary::-webkit-details-marker{display:none}
+  details.poze[open]>summary{margin-bottom:6px}
   figure.pag{margin:10px 0;text-align:center}
   figure.pag img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
   figure.pag figcaption{font-size:.78rem;color:var(--muted)}
@@ -128,7 +132,7 @@
     html,body{background:#fff!important;color:#000!important}
     header{background:#fff!important;color:#000!important;border-bottom:2px solid #000}
     section{display:block!important}
-    #exersez,#test,#grafice{display:none!important}
+    #exersez,#test,#grafice,details.poze{display:none!important}
     .card{box-shadow:none;break-inside:avoid;border-color:#999;background:#fff!important}
     .cap{background:#fff!important;color:#000!important;border:2px solid #000}
     figure.pag img{max-height:520px;width:auto}
@@ -172,7 +176,7 @@
     <ul><li>fenomene <b>mecanice</b></li><li>fenomene <b>termice</b></li><li>fenomene <b>electrice și magnetice</b></li><li>fenomene <b>optice</b></li></ul>
     <h3>Experimentul</h3>
     <p><span class="hl">Experimentul</span> reprezintă o reproducere, cu ajutorul unor aparate speciale, a fenomenului fizic în timpul lecției, în condițiile cele mai favorabile pentru studierea lui.</p>
-    <figure class="pag"><img src="img/p01-ce-este-fizica.webp" loading="lazy" width="835" height="1177" alt="Pagina din caiet: Cap. I, Ce este fizica, proprietăți fizice"><figcaption>Pagina din caiet · 10 și 15 martie 2026</figcaption></figure>
+    <details class="poze"><summary>📷 Vezi pagina din caiet</summary><figure class="pag"><img src="img/p01-ce-este-fizica.webp" loading="lazy" width="835" height="1177" alt="Pagina din caiet: Cap. I, Ce este fizica, proprietăți fizice"><figcaption>Pagina din caiet · 10 și 15 martie 2026</figcaption></figure></details>
   </div>
 
   <div class="card" id="l2">
@@ -194,7 +198,7 @@
       <li>starea de <b>magnetizare</b> (corpuri care se magnetizează)</li>
       <li>starea <b>optică</b> (corpuri luminate)</li>
     </ul>
-    <figure class="pag"><img src="img/p02-proprietati-fizice.webp" loading="lazy" width="722" height="1181" alt="Pagina din caiet: proprietățile corpurilor, stări fizice, mărimi fizice"><figcaption>Pagina din caiet · 15 și 17 martie 2026</figcaption></figure>
+    <details class="poze"><summary>📷 Vezi pagina din caiet</summary><figure class="pag"><img src="img/p02-proprietati-fizice.webp" loading="lazy" width="722" height="1181" alt="Pagina din caiet: proprietățile corpurilor, stări fizice, mărimi fizice"><figcaption>Pagina din caiet · 15 și 17 martie 2026</figcaption></figure></details>
   </div>
 
   <div class="card" id="l3">
@@ -240,10 +244,10 @@
     <p class="f">km · hm · dam · <u>m</u> · dm · cm · mm</p>
     <p>De la un multiplu spre metru se înmulțește cu 10 la fiecare pas, iar de la metru spre submultipli se împarte la 10 la fiecare pas… și invers: spre <b>unități mai mici</b> numărul crește (<b>· 10</b>), spre <b>unități mai mari</b> numărul scade (<b>: 10</b>).</p>
     <div class="ex">156 m = 0,156 km = 15,6 dam = 15600 cm = 156000 mm<br>1,02 km = 1020 m &nbsp;·&nbsp; 8,3 hm = 830 m &nbsp;·&nbsp; 12 dm = 1,2 m</div>
-    <div class="pags">
+    <details class="poze"><summary>📷 Vezi paginile din caiet</summary><div class="pags">
       <figure class="pag"><img src="img/p03-masurarea-lungimii.webp" loading="lazy" width="827" height="1181" alt="Pagina din caiet: măsurarea mărimilor fizice, lungimea, mărimi fundamentale, multipli ai metrului"><figcaption>22 martie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p04-erori-1.webp" loading="lazy" width="733" height="1155" alt="Pagina din caiet: exerciții cu lungimi și valoarea medie"><figcaption>24 martie 2026</figcaption></figure>
-    </div>
+    </div></details>
   </div>
 
   <div class="card" id="l5">
@@ -257,7 +261,7 @@
     <p class="f">Δl = l̄ − l</p>
     <div class="ex">Δl₁ = 23,3 − 23,2 = 0,1 &nbsp;·&nbsp; Δl₂ = 23,3 − 23,5 = −0,2 &nbsp;·&nbsp; Δl₃ = 23,3 − 23,3 = 0 (corect) &nbsp;·&nbsp; Δl₄ = 23,3 − 23,2 = 0,1</div>
     <div class="ex"><b>Problemă:</b> trei elevi măsoară lungimea unei clase: 10,2 m; 10,3 m; 10,1 m.<br>l̄ = 30,6 : 3 = 10,2 m; Δl₁ = 0; Δl₂ = 10,2 − 10,3 = −0,1; Δl₃ = 10,2 − 10,1 = 0,1.</div>
-    <figure class="pag"><img src="img/p05-erori-2.webp" loading="lazy" width="791" height="1155" alt="Pagina din caiet: aflăm erorile, exerciții și probleme"><figcaption>Pagina din caiet · martie 2026</figcaption></figure>
+    <details class="poze"><summary>📷 Vezi pagina din caiet</summary><figure class="pag"><img src="img/p05-erori-2.webp" loading="lazy" width="791" height="1155" alt="Pagina din caiet: aflăm erorile, exerciții și probleme"><figcaption>Pagina din caiet · martie 2026</figcaption></figure></details>
   </div>
 
   <div class="card" id="l6">
@@ -286,12 +290,12 @@
     <div class="ex"><b>Bucătăria:</b> 4 m × 3 m = 12 m² = 120 000 cm²; o placă de gresie are 15 cm · 20 cm = 300 cm² ⇒ 120 000 : 300 = <b>400 de plăci</b>.</div>
     <div class="ex"><b>Bazinul de înot:</b> L = 12 m, l = 8 m, h = 1,8 m. Baza: 12 · 8 = 96 m². Plăci pătrate cu latura 40 cm = 0,4 m (aria 0,16 m²): 96 : 0,16 = <b>600 de plăci</b>. Pereții: 2 · (8 · 1,8 + 12 · 1,8) = 2 · 36 = <b>72 m²</b>.</div>
     <div class="ex"><b>Curtea în formă de U</b> (dimensiuni în metri): perimetrul 6 + 4 + 18 + 8 + 7 + 7 + 17 + 17 = <b>84 m</b>; aria se poate afla în trei feluri (împărțind figura în trei dreptunghiuri, sau scăzând din dreptunghiul mare partea lipsă) și iese mereu <b>250 m²</b>.</div>
-    <div class="pags">
+    <details class="poze"><summary>📷 Vezi paginile din caiet</summary><div class="pags">
       <figure class="pag"><img src="img/p06-arii-1.webp" loading="lazy" width="754" height="1189" alt="Pagina din caiet: determinarea ariilor, formule"><figcaption>1 octombrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p07-arii-2.webp" loading="lazy" width="814" height="1189" alt="Pagina din caiet: multipli și submultipli ai m², exerciții"><figcaption>6 octombrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p08-curtea.webp" loading="lazy" width="733" height="1167" alt="Pagina din caiet: aria și perimetrul curții"><figcaption>octombrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p09-bazin-suprafete.webp" loading="lazy" width="810" height="1167" alt="Pagina din caiet: bazinul de înot și suprafața neregulată"><figcaption>8 octombrie 2026</figcaption></figure>
-    </div>
+    </div></details>
   </div>
 
   <div class="card" id="l7">
@@ -309,11 +313,11 @@
     <p>La volume, de la o unitate la următoarea se <b>înmulțește sau se împarte cu 1000</b>.</p>
     <div class="ex">19 cm³ = 0,000019 m³ = 19 000 mm³ &nbsp;·&nbsp; 0,133 m³ = 133 000 cm³ &nbsp;·&nbsp; 270 m³ = 270 000 000 cm³</div>
     <div class="ex"><b>Sera:</b> 20 m × 10 m × 2 m. Acoperișul are aria 20 · 10 = <b>200 m²</b>, iar sera are volumul 20 · 10 · 2 = <b>400 m³</b>.</div>
-    <div class="pags">
+    <details class="poze"><summary>📷 Vezi paginile din caiet</summary><div class="pags">
       <figure class="pag"><img src="img/p10-frunza-volum.webp" loading="lazy" width="810" height="1231" alt="Pagina din caiet: aria frunzei, test, determinarea volumului"><figcaption>13 octombrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p11-volum.webp" loading="lazy" width="871" height="1231" alt="Pagina din caiet: volumul paralelipipedului, cilindri gradați, multipli ai m³"><figcaption>octombrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p12-recapitulare.webp" loading="lazy" width="878" height="1374" alt="Pagina din caiet: recapitulare, corespondența mărime – unitate"><figcaption>Recapitulare</figcaption></figure>
-    </div>
+    </div></details>
   </div>
 
   <div class="card" id="l8">
@@ -325,9 +329,9 @@
     <div class="ex"><b>Călătorul:</b> pleacă la 21 h 7 min 33 s și ajunge la 2 h 42 min 33 s (după miezul nopții).<br>De la ora 21 până la 24 și încă 2 ore ⇒ t₂ = 26 h 42 min 33 s.<br>Δt = 26 h 42 min 33 s − 21 h 7 min 33 s = 5 h 35 min = 300 min + 35 min = 335 min; 335 · 60 = <b>20 100 s</b>.</div>
     <div class="ex"><b>Zilele trăite:</b> un an simplu are 365 de zile, un an bisect 366. Pentru 13 ani, din care 3 bisecți: 10 · 365 + 3 · 366 = 3650 + 1098 = 4748 de zile, la care se adaugă zilele rămase.</div>
     <div class="ex">1 zi = 24 h = 1440 min = 86 400 s &nbsp;·&nbsp; 1 h = 60 min = 3600 s</div>
-    <div class="pags">
+    <details class="poze"><summary>📷 Vezi paginile din caiet</summary><div class="pags">
       <figure class="pag"><img src="img/p13-sera-timp.webp" loading="lazy" width="942" height="1374" alt="Pagina din caiet: sera, tema de manual, determinarea timpului"><figcaption>22 octombrie 2026</figcaption></figure>
-    </div>
+    </div></details>
   </div>
 
   <div class="cap">Capitolul 2 – Fenomene mecanice<small>mișcare, repaus, viteză, grafice</small></div>
@@ -341,7 +345,7 @@
     <p>Corpurile se pot găsi atât în <b>stare de mișcare</b>, cât și în <b>stare de repaus</b> față de un reper sau sistem de referință ales.</p>
     <p class="f">Mișcarea și repausul sunt relative.</p>
     <p>Precizarea poziției unui corp este o preocupare fundamentală în navigație și aviație.</p>
-    <figure class="pag"><img src="img/p14-durata-mecanice.webp" loading="lazy" width="897" height="1315" alt="Pagina din caiet: calculul duratei, Cap. 2 Fenomene mecanice, mobil, reper"><figcaption>5 noiembrie 2026</figcaption></figure>
+    <details class="poze"><summary>📷 Vezi pagina din caiet</summary><figure class="pag"><img src="img/p14-durata-mecanice.webp" loading="lazy" width="897" height="1315" alt="Pagina din caiet: calculul duratei, Cap. 2 Fenomene mecanice, mobil, reper"><figcaption>5 noiembrie 2026</figcaption></figure></details>
   </div>
 
   <div class="card" id="l10">
@@ -354,7 +358,7 @@
     </ul>
     <p>Se numește <span class="hl">traiectorie</span> drumul pe care îl parcurge un mobil. Traiectoria poate fi:</p>
     <ul><li><b>rectilinie</b> (linie dreaptă)</li><li><b>curbilinie</b> (linie curbată)</li><li><b>circulară</b> (cerc)</li></ul>
-    <figure class="pag"><img src="img/p15-traiectorie-viteza.webp" loading="lazy" width="832" height="1297" alt="Pagina din caiet: mișcare și repaus, traiectorie, viteza medie"><figcaption>10 noiembrie 2026</figcaption></figure>
+    <details class="poze"><summary>📷 Vezi pagina din caiet</summary><figure class="pag"><img src="img/p15-traiectorie-viteza.webp" loading="lazy" width="832" height="1297" alt="Pagina din caiet: mișcare și repaus, traiectorie, viteza medie"><figcaption>10 noiembrie 2026</figcaption></figure></details>
   </div>
 
   <div class="card" id="l11">
@@ -392,11 +396,11 @@
       <tr><td>anghilă</td><td>11,88</td><td>3,3</td></tr>
     </table></div>
     <div class="ex">Alte unități: 108 km/h = 1800 m/min = 3 dam/s &nbsp;·&nbsp; 2,5 m/s = 25 dm/s = 250 cm/s &nbsp;·&nbsp; 200 cm/s = 120 m/min = 7,2 km/h</div>
-    <div class="pags">
+    <details class="poze"><summary>📷 Vezi paginile din caiet</summary><div class="pags">
       <figure class="pag"><img src="img/p16-transformari.webp" loading="lazy" width="885" height="1297" alt="Pagina din caiet: transformări de unități de viteză, exerciții cu animale"><figcaption>12 noiembrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p17-tema-mru.webp" loading="lazy" width="769" height="1232" alt="Pagina din caiet: temă, mișcarea rectilinie uniformă"><figcaption>17 noiembrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p19-tema-16-28.webp" loading="lazy" width="909" height="1305" alt="Pagina din caiet: temă, transformări 16–28"><figcaption>Temă · noiembrie 2026</figcaption></figure>
-    </div>
+    </div></details>
   </div>
 
   <div class="card" id="l13">
@@ -406,7 +410,7 @@
     <p class="f">v = d : t &nbsp;&nbsp;·&nbsp;&nbsp; d = v · t &nbsp;(legea mișcării rectilinii uniforme) &nbsp;&nbsp;·&nbsp;&nbsp; t = d : v</p>
     <div class="ex"><b>Școala:</b> la 880 m distanță, cu viteza de 4 m/s ⇒ t = 880 : 4 = <b>220 s</b>.</div>
     <div class="ex"><b>Autovehiculul:</b> între panourile localității sunt 1650 m; intră la 15 h 22 min 36 s și iese la 15 h 24 min 02 s. Δt = 1 min 26 s = 86 s; v = 1650 : 86 ≈ 19,18 m/s ≈ <b>69 km/h</b>, deci peste limita de 50 km/h.</div>
-    <figure class="pag"><img src="img/p18-aplicatii-viteza.webp" loading="lazy" width="846" height="1232" alt="Pagina din caiet: aplicații, autovehiculul și drumul spre școală"><figcaption>17 noiembrie 2026</figcaption></figure>
+    <details class="poze"><summary>📷 Vezi pagina din caiet</summary><figure class="pag"><img src="img/p18-aplicatii-viteza.webp" loading="lazy" width="846" height="1232" alt="Pagina din caiet: aplicații, autovehiculul și drumul spre școală"><figcaption>17 noiembrie 2026</figcaption></figure></details>
   </div>
 
   <div class="card" id="l14">
@@ -426,10 +430,10 @@
       <li>Pe o porțiune <b>orizontală</b> (de exemplu între orele 17 și 18), distanța nu se schimbă: mobilul este <span class="hl">în repaus</span>.</li>
     </ul>
     <p>👉 Exersează în fila <b>📈 Grafice</b>.</p>
-    <div class="pags">
+    <details class="poze"><summary>📷 Vezi paginile din caiet</summary><div class="pags">
       <figure class="pag"><img src="img/p20-grafic.webp" loading="lazy" width="954" height="1305" alt="Pagina din caiet: graficul mișcării, trenul București–Iași"><figcaption>3 decembrie 2026</figcaption></figure>
       <figure class="pag"><img src="img/p21-grafic-repaus.webp" loading="lazy" width="829" height="1303" alt="Pagina din caiet: grafic cu porțiune de repaus"><figcaption>8 decembrie 2026</figcaption></figure>
-    </div>
+    </div></details>
   </div>
 </section>
 
