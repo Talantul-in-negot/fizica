@@ -165,7 +165,8 @@ test('transformările de lungime/arie/volum din bănci dau rezultatul corect', a
     const i = U.indexOf(m[2].replace(/[²³]/, '')), j = U.indexOf(m[3].replace(/[²³]/, '')), esperat = num(m[1]) * p ** (j - i);
     const got = q.type === 'fill' ? q.val : num(q.options[q.answer]);
     assert.ok(Number.isFinite(got), q.q);
-    assert.ok(Math.abs(got - esperat) < 1e-6 * Math.max(1, esperat), `${q.q}: ${got} ≠ ${esperat}`);
+    // toleranță relativă: una absolută ascundea rotunjirea la 6 zecimale
+    assert.ok(Math.abs(got - esperat) <= 1e-9 * esperat, `${q.q}: ${got} ≠ ${esperat}`);
   }
 });
 
@@ -350,4 +351,60 @@ test('fundal: regulile din CSS (tipar, mișcare redusă, contrast)', async () =>
   assert.doesNotMatch(h, /setInterval\([^)]*\b15000\b/); // intervalul vine din constantă, nu din cifră lăsată în cod
   assert.doesNotMatch(h, /\bAI\b|inteligen[țt]ă artificial/); // fără „AI” vizibil
   assert.doesNotMatch(h, /mail4sergiu|@yahoo/); // adresa de e-mail nu apare în pagină
+});
+
+/* ===== regresii găsite la audit ===== */
+test('răspunsuri numerice: valorile foarte mici nu se rotunjesc, „0” nu trece, „10.000” e acceptat', async () => {
+  const { w } = await deschidePagina({});
+  const { EX, fmt } = w.__t, q = val => ({ num: true, val, answers: [fmt(val)] });
+  assert.equal(fmt(0.00000425), '0,00000425');
+  const mic = q(0.00000425);
+  assert.ok(EX.acelasiRaspuns('0,00000425 m²', '', mic));
+  for (const rau of ['0', '0,000004', '0,000005']) assert.ok(!EX.acelasiRaspuns(rau, '', mic), rau);
+  for (const bun of ['10.000', '10 000', '10000', '10.000 m²']) assert.ok(EX.acelasiRaspuns(bun, '', q(10000)), bun);
+  assert.ok(EX.acelasiRaspuns('1.500', '', q(1.5)) && EX.acelasiRaspuns('1.500', '', q(1500)));
+  assert.ok(!EX.acelasiRaspuns('1,500', '', q(1500)));
+});
+
+test('greșelile păstrate se înțeleg fără grafic și nu se amestecă între grafice; nimic nu e trunchiat', async () => {
+  const p = await deschidePagina({});
+  const { w, d } = p, B = w.__t.BANKS, S = w.Statistici;
+  const gresit = q => d.dispatchEvent(new w.CustomEvent('exercitii:raspuns', { detail: { q: { sec: 's', ...q }, ok: false, mod: 'exersare', sol: q.type === 'mcq' ? q.options[q.answer] : q.show || 'Adevărat', dat: 'x' } }));
+  const salvate = () => JSON.parse(w.localStorage.getItem('stat:fizica')).g;
+  for (let rep = 0; rep < 25; rep++) for (const b of B) if (b.id !== 'all') for (const q of b.make()) {
+    w.localStorage.removeItem('stat:fizica');
+    gresit(q);
+    const g = salvate()[0];
+    assert.ok(g.q.length < 158 || !g.q.endsWith('…'), 'întrebare trunchiată de statistici: ' + g.q);
+    if (q.graf) {
+      assert.ok(g.q.includes(`km: ${q.graf.map(x => x[1]).join(', ')}.`), 'fără datele graficului: ' + g.q);
+      for (const t of [g.q, g.c]) assert.doesNotMatch(t, /porțiunea [A-H]{2}(?! \()/, 'porțiune fără ore: ' + t);
+    }
+  }
+  w.localStorage.removeItem('stat:fizica');
+  const graf = km => ({ type: 'tf', q: 'Pe porțiunea AB mobilul stă pe loc.', answer: true, graf: [[8, 0], [9, km]] });
+  gresit(graf(0)); gresit(graf(50));
+  assert.equal(salvate().length, 2);
+  assert.ok(S.rezumat('fizica').n >= 2);
+  assert.deepEqual(p.erori, []);
+});
+
+test('numere realiste: biciclistul și mersul pe jos', async () => {
+  const { w } = await deschidePagina({});
+  const { BANKS, num } = w.__t;
+  for (let i = 0; i < 80; i++) for (const q of BANKS.find(b => b.id === 'viteza').make()) {
+    const t = q.q.replace(/<\/?b>/g, ''); let m;
+    if ((m = t.match(/biciclist.*viteza de (\S+) km/))) assert.ok(num(m[1]) <= 20, t);
+    if ((m = t.match(/Un elev merge cu (\S+) m\/s/))) assert.ok(num(m[1]) <= 2, t);
+  }
+});
+
+test('teoria și modul întunecat: luna septembrie, regula multiplilor, contrastul titlurilor', async () => {
+  const fs = await import('node:fs'), h = fs.readFileSync(HTML, 'utf8');
+  assert.doesNotMatch(h, /martie|\.03\.2026/);
+  assert.match(h, /unități mai mici<\/b> \(dm, cm, mm\) numărul crește: se înmulțește cu 10/);
+  assert.doesNotMatch(h, /de la metru spre submultipli se împarte/);
+  assert.match(h, /măsurare indirectă:<\/b> cu un etalon/);
+  assert.match(h, /\.cap\{background:#0d1022!important/);
+  assert.match(h, /\.btn\.green\{color:#0d1022\}/);
 });

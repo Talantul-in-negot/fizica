@@ -12,3 +12,10 @@
 - Dark mode și CSS de tipar sunt adăugate de la zero (aplicația `ro` nu le are).
 - „O bancă pe capitol”: caietul are doar 2 capitole, deci băncile sunt pe teme (11) + „Toate amestecate”.
 - Termenul „substanță” nu e definit în caiet, deci nu e în glosar.
+
+## Audit și reparații (decembrie 2026)
+- [x] Transformări fără rotunjire la 6 zecimale; „10.000” acceptat
+- [x] Regula multiplilor din lecția 4; datele lecțiilor 1–5 (septembrie); etalon = măsurare indirectă
+- [x] Contrast în modul întunecat; viteze realiste; „masă” și „substanță” în robotel
+- [x] „Reia greșelile” păstrează datele graficului în întrebare
+- [x] 19 teste trec
