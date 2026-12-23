@@ -482,7 +482,7 @@
 
 </main>
 
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=21"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=22"></script>
 <script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=7"></script>
 <script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=13"></script>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=3"></script>
@@ -947,11 +947,14 @@ if (window.Robotel) (function () {
     Statistici.log('fizica', { e: 'Fizică', s: q.sec, ok: d.ok, k: t === q.q ? null : t, q: t, c: cuOre(d.sol, q.graf), a: cuOre(d.dat, q.graf),
       v: Statistici.variante && Statistici.variante(q, x => cuOre(x, q.graf)) }); // variantele, ca întrebarea să se poată rezolva din nou la reluare
   });
+  const laSet = b => { document.querySelector('#nav [data-tab="exersez"]').click(); $('#pBank').value = b.id; $('#pBank').onchange(); window.scrollTo(0, 0); };
   Robotel.init({
     glosar: G, faq: FAQ,
     // „Ce fac acum?” trimite la capitolul slab; explicațiile din exerciții pot avea formatare
     desen: EX.rich, pot: 'îți explic o noțiune din notițe și te duc la locul ei',
-    exerseaza: nume => { const b = BANKS.find(x => x.name === nume); return b ? () => { document.querySelector('#nav [data-tab="exersez"]').click(); $('#pBank').value = b.id; $('#pBank').onchange(); window.scrollTo(0, 0); } : null; },
+    exerseaza: nume => { const b = BANKS.find(x => x.name === nume); return b ? () => laSet(b) : null; },
+    // „dă-mi un exercițiu” / „dă-mi un exemplu” despre ultima noțiune: motorul alege setul potrivit
+    exersari: () => BANKS.filter(b => b.id !== 'all').map(b => ({ nume: b.name.replace(/^\d+\. |^Cap\. \w+ · /, ''), intrebari: () => deLa(b), mergi: () => laSet(b) })),
     pasi: () => [{ rang: 4, text: 'Fă câteva întrebări amestecate, ca să vezi ce știi deja.', buton: '✏️ Exersează', mergi: () => document.querySelector('#nav [data-tab="exersez"]').click() }],
     sinonime: [['rapiditate', 'viteza'], ['drum', 'distanta'], ['masurare', 'masura'], ['suprafata', 'arie'], ['capacitate', 'volum'], ['stare solida', 'solid']],
     sugestii: () => {
