@@ -482,9 +482,9 @@
 
 </main>
 
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=19"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=5"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=11"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=20"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=6"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=12"></script>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=3"></script>
 <script>
 /* ================= CONSTANTE (fundalul) ================= */
@@ -944,7 +944,8 @@ if (window.Robotel) (function () {
   Statistici.start({ app: 'fizica', eticheta: 'Fizică', player: false });
   document.addEventListener('exercitii:raspuns', e => {
     const d = e.detail || {}, q = d.q || {}, t = textReluare(q);
-    Statistici.log('fizica', { e: 'Fizică', s: q.sec, ok: d.ok, k: t === q.q ? null : t, q: t, c: cuOre(d.sol, q.graf), a: cuOre(d.dat, q.graf) });
+    Statistici.log('fizica', { e: 'Fizică', s: q.sec, ok: d.ok, k: t === q.q ? null : t, q: t, c: cuOre(d.sol, q.graf), a: cuOre(d.dat, q.graf),
+      v: Statistici.variante && Statistici.variante(q, x => cuOre(x, q.graf)) }); // variantele, ca întrebarea să se poată rezolva din nou la reluare
   });
   Robotel.init({
     glosar: G, faq: FAQ,
