@@ -483,12 +483,12 @@
 </main>
 
 <script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=4"></script>
-<script src="https://talantul-in-negot.github.io/shared/calcul.v1.js?v=2"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=27"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=11"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=17"></script>
+<script src="https://talantul-in-negot.github.io/shared/calcul.v1.js?v=3"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=28"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=12"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=18"></script>
 <script src="https://talantul-in-negot.github.io/shared/offline.v1.js?v=1" defer></script>
-<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=3"></script>
+<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=5"></script>
 <script>
 /* ================= CONSTANTE (fundalul) ================= */
 const BG_INTERVAL_MS = 15000;  // la cât timp se schimbă imaginea de fundal
@@ -839,13 +839,17 @@ const EX = {
 // întrebările poartă secțiunea (banca din care vin) pentru statistici
 function deLa(b) { return b.make().map(x => x.sec ? x : Object.assign({ sec: b.name }, x)); }
 function coada(id, pQ) { return pQ.length ? pQ : shuffle(deLa(BANKS.find(b => b.id === id))); }
+// întrebarea greșită revine după alte patru, până iese
+function revine(coada, x) { coada.splice(Math.max(0, coada.length - 4), 0, Object.assign({}, x, { iar: true })); }
+function iarasi() { const d = document.createElement('div'); d.className = 'small'; d.textContent = '🔁 Mai încearcă: aceasta nu a ieșit mai devreme.'; return d; }
 let pQueue = [], pOk = 0, pTot = 0;
 function pNext() {
   pQueue = coada($('#pBank').value, pQueue);
   const go = document.createElement('button'); go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = pNext;
-  const noduri = Exercitii.intrebare(pQueue.pop(), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => { pTot++; if (ok) pOk++; $('#pScore').textContent = `${pOk} / ${pTot}`; });
+  const x = pQueue.pop();
+  const noduri = Exercitii.intrebare(x, Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => { pTot++; if (ok) pOk++; else revine(pQueue, x); $('#pScore').textContent = `${pOk} / ${pTot}`; });
   const row = document.createElement('div'); row.className = 'row'; row.append(go);
-  $('#pBox').replaceChildren(...noduri, row);
+  $('#pBox').replaceChildren(...(x.iar ? [iarasi()] : []), ...noduri, row);
 }
 $('#pBank').onchange = () => { pQueue = []; pOk = 0; pTot = 0; $('#pScore').textContent = '0 / 0'; pNext(); };
 pNext();
@@ -855,9 +859,10 @@ let gQ = [], gOk = 0, gTot = 0;
 function gNext() {
   gQ = coada('grafice', gQ);
   const go = document.createElement('button'); go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = gNext;
-  const noduri = Exercitii.intrebare(gQ.pop(), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => { gTot++; if (ok) gOk++; $('#gScore').textContent = `${gOk} / ${gTot}`; });
+  const x = gQ.pop();
+  const noduri = Exercitii.intrebare(x, Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => { gTot++; if (ok) gOk++; else revine(gQ, x); $('#gScore').textContent = `${gOk} / ${gTot}`; });
   const row = document.createElement('div'); row.className = 'row'; row.append(go);
-  $('#gBox').replaceChildren(...noduri, row);
+  $('#gBox').replaceChildren(...(x.iar ? [iarasi()] : []), ...noduri, row);
 }
 $('#gNew').onclick = () => { gQ = []; gNext(); };
 gNext();
@@ -874,12 +879,22 @@ if (window.Recompense) Recompense.start({
 
 /* ================= TEST ================= */
 const TEST_PER = { fizica: 2, corpuri: 2, marimi: 2, lungime: 3, arii: 3, volume: 2, timp: 2, mecanice: 2, viteza: 3, transf: 3, grafice: 4 };
-$('#tGo').onclick = () => {
-  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(deLa(BANKS.find(b => b.id === id)), n)));
+const TEST_INCEPUT = 'fizica:test'; // testul neterminat rămâne cât fila, și după reîncărcare
+function test(qs, continua) {
   $('#tStart').style.display = 'none';
   const box = $('#tBox'); box.style.display = ''; box.replaceChildren();
-  Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', dinNou: () => $('#tGo').onclick() }, EX));
+  Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', pastreaza: TEST_INCEPUT, continua, dinNou: () => $('#tGo').onclick() }, EX));
   window.scrollTo(0, 0);
+}
+const inceput = window.Exercitii && Exercitii.inceput(TEST_INCEPUT);
+if (inceput) {
+  const b = document.createElement('button'); b.className = $('#tGo').className; b.id = 'tCont'; b.textContent = `▶ Continuă testul (întrebarea ${inceput.i + 1} din ${inceput.items.length})`;
+  b.onclick = () => test(inceput.items, inceput);
+  $('#tGo').textContent = '↺ Începe alt test'; $('#tGo').before(b, ' ');
+}
+$('#tGo').onclick = () => {
+  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(deLa(BANKS.find(b => b.id === id)), n)));
+  test(qs);
 };
 
 /* ================= NAVIGARE ================= */
